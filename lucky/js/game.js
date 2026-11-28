@@ -511,7 +511,7 @@
     const bind = (id, fn) => { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); fn(); b.classList.add('on'); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b.addEventListener(ev, () => b.classList.remove('on'))); };
     bind('btn-hit', () => { input.hit = 0.2; }); bind('btn-jump', () => { input.jump = 0.15; });
     const map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down' };
-    window.addEventListener('keydown', (e) => { if (map[e.code]) { input.keys[map[e.code]] = true; e.preventDefault(); } if (e.code === 'Space') { if (!e.repeat) input.jump = 0.15; e.preventDefault(); } if (e.code === 'KeyF' || e.code === 'KeyJ' || e.code === 'Enter') input.hit = 0.2; if (e.code === 'Escape') pause(); });
+    window.addEventListener('keydown', (e) => { if (map[e.code]) { input.keys[map[e.code]] = true; e.preventDefault(); } if (e.code === 'Space') { if (!e.repeat) input.jump = 0.15; e.preventDefault(); } if (e.code === 'KeyF' || e.code === 'KeyJ' || e.code === 'Enter') input.hit = 0.2; if (e.code === 'KeyP') pause(); });
     window.addEventListener('keyup', (e) => { if (map[e.code]) input.keys[map[e.code]] = false; });
   }
   function pause() { if (mode !== 'play') return; mode = 'pause'; $('pause').classList.remove('hidden'); window.YSDK.event('level_paused', save.runs); }
