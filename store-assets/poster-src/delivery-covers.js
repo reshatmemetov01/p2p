@@ -3,8 +3,8 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 const RAW = process.argv[2], OUT = path.join(__dirname, '../delivery');
 const img = (f) => 'data:image/png;base64,' + fs.readFileSync(path.join(RAW, f)).toString('base64');
 const logo = (fs, align) => `<div style="text-align:${align};line-height:.92;font-family:'Arial Black',Arial,sans-serif">
- <div style="font-size:${fs}px;font-weight:900;color:#ffd94a;letter-spacing:4px;-webkit-text-stroke:${fs * .075}px #2a1660;paint-order:stroke fill;text-shadow:0 ${fs * .07}px 0 #2a1660">CRAZY</div>
- <div style="display:inline-block;margin-top:${fs * .1}px;font-size:${fs * .62}px;font-weight:900;color:#fff;letter-spacing:4px;background:linear-gradient(#ff8a3d,#e5571c);padding:${fs * .02}px ${fs * .2}px ${fs * .07}px;border-radius:${fs * .12}px;transform:rotate(-3deg);box-shadow:0 ${fs * .07}px 0 #8a3010;-webkit-text-stroke:${fs * .03}px #8a3010;paint-order:stroke fill">DELIVERY</div></div>`;
+ <div style="font-size:${fs}px;font-weight:900;color:#ffd94a;letter-spacing:4px;-webkit-text-stroke:${fs * .075}px #2a1660;paint-order:stroke fill;text-shadow:0 ${fs * .07}px 0 #2a1660">PARCEL</div>
+ <div style="display:inline-block;margin-top:${fs * .1}px;font-size:${fs * .62}px;font-weight:900;color:#fff;letter-spacing:4px;background:linear-gradient(#ff8a3d,#e5571c);padding:${fs * .02}px ${fs * .2}px ${fs * .07}px;border-radius:${fs * .12}px;transform:rotate(-3deg);box-shadow:0 ${fs * .07}px 0 #8a3010;-webkit-text-stroke:${fs * .03}px #8a3010;paint-order:stroke fill">PANIC</div></div>`;
 const SETS = {
   'cover-800x1200.png': [800, 1200, 'raw-p23.png', `<div style="position:absolute;left:0;right:0;top:880px">${logo(130, 'center')}</div>`],
   'cover-1920x1080.png': [1920, 1080, 'raw-land.png', `<div style="position:absolute;left:70px;top:40px">${logo(170, 'left')}</div>`],
