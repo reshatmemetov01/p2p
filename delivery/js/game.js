@@ -19,13 +19,13 @@
       next: 'Next delivery ▶', retry: 'Retry', paused: 'Paused', resume: 'Resume', restart: 'Restart level', rotate: 'Rotate your device',
       delivered: 'Delivered!', crushed: 'Parcel crushed!', crushedText: 'A car ran over your parcel…', fell: 'Parcel lost!', fellText: 'Your parcel fell into a manhole…',
       double: 'Double coins (watch ad)', winText: (c, t) => 'Coins: +' + c + ' · Time: ' + t + 's',
-      pickup: '📦 Pick up the parcel! Follow the red arrow', tip: 'Bring the parcel to the green circle! Follow the yellow arrow ➜', nextIn: (n) => 'Next delivery ▶ ' + n, eagleWarn: '🦅 Eagle! Move away!', eagleStole: '🦅 The eagle stole your parcel!', dogBit: '🐕 The dog grabbed your parcel!', slip: '🍌 Oops! Banana peel!', splash: '💦 Splash!', dogChase: '🐕 Run! Jump on something!' },
+      ctrlPc: '⌨️ WASD / Arrows — move · Space — jump · P — pause', ctrlTouch: '👈 Left side — move · Right button — jump', pickup: '📦 Pick up the parcel! Follow the red arrow', tip: 'Bring the parcel to the green circle! Follow the yellow arrow ➜', nextIn: (n) => 'Next delivery ▶ ' + n, eagleWarn: '🦅 Eagle! Move away!', eagleStole: '🦅 The eagle stole your parcel!', dogBit: '🐕 The dog grabbed your parcel!', slip: '🍌 Oops! Banana peel!', splash: '💦 Splash!', dogChase: '🐕 Run! Jump on something!' },
     ru: { level: 'Уровень', loading: 'Загрузка…', play: 'Играть!', intro: 'Доставь посылку через безумный город! Берегись машин и открытых люков.',
       ctrl: 'Слева — движение · Кнопка справа — прыжок · ПК: WASD + Пробел', dropped: 'Посылка упала! Подбери её!', cont: 'Продолжить за рекламу',
       next: 'Следующая доставка ▶', retry: 'Заново', paused: 'Пауза', resume: 'Продолжить', restart: 'Начать уровень заново', rotate: 'Поверни телефон',
       delivered: 'Доставлено!', crushed: 'Посылку раздавили!', crushedText: 'Машина переехала посылку…', fell: 'Посылка потеряна!', fellText: 'Посылка упала в люк…',
       double: 'Удвоить монеты (реклама)', winText: (c, t) => 'Монеты: +' + c + ' · Время: ' + t + ' с',
-      pickup: '📦 Подними посылку! Беги по красной стрелке', tip: 'Отнеси посылку в зелёный круг! Беги по жёлтой стрелке ➜', nextIn: (n) => 'Следующая доставка ▶ ' + n, eagleWarn: '🦅 Орёл! Уходи с тени!', eagleStole: '🦅 Орёл украл посылку!', dogBit: '🐕 Собака выбила посылку!', slip: '🍌 Ой! Банановая кожура!', splash: '💦 Окатило водой!', dogChase: '🐕 Беги! Запрыгни повыше!' },
+      ctrlPc: '⌨️ WASD / стрелки — бег · Пробел — прыжок · P — пауза', ctrlTouch: '👈 Слева — бег · Кнопка справа — прыжок', pickup: '📦 Подними посылку! Беги по красной стрелке', tip: 'Отнеси посылку в зелёный круг! Беги по жёлтой стрелке ➜', nextIn: (n) => 'Следующая доставка ▶ ' + n, eagleWarn: '🦅 Орёл! Уходи с тени!', eagleStole: '🦅 Орёл украл посылку!', dogBit: '🐕 Собака выбила посылку!', slip: '🍌 Ой! Банановая кожура!', splash: '💦 Окатило водой!', dogChase: '🐕 Беги! Запрыгни повыше!' },
   };
   const RU_LANGS = ['ru', 'be', 'uk', 'kk', 'uz', 'ky', 'tg', 'hy', 'az', 'tt'];
   let L = TEXTS.en;
@@ -497,7 +497,7 @@
     ['start', 'end', 'pause'].forEach((id) => $(id).classList.add('hidden'));
     camera.position.set(player.pos.x, 12, player.pos.z - 10);
     window.YSDK.event('level_started', save.level);
-    if (save.level <= 2) { const t = $('tip'); t.textContent = L.tip; t.classList.remove('hidden'); clearTimeout(startLevel._t); startLevel._t = setTimeout(() => t.classList.add('hidden'), 5000); }
+    if (save.level <= 2) { const t = $('tip'); const pc = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; t.innerHTML = L.tip + '<br><small>' + (pc ? L.ctrlPc : L.ctrlTouch) + '</small>'; t.classList.remove('hidden'); clearTimeout(startLevel._t); startLevel._t = setTimeout(() => t.classList.add('hidden'), 7000); }
   }
   function hitPlayer(dir, power) {
     if (stun > 0 || mode !== 'play') return;
@@ -693,7 +693,7 @@
     jb.addEventListener('pointerdown', (e) => { e.preventDefault(); input.jump = 0.15; jb.classList.add('on'); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => jb.addEventListener(ev, () => jb.classList.remove('on')));
     const map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down' };
-    window.addEventListener('keydown', (e) => { if (map[e.code]) { input.keys[map[e.code]] = true; e.preventDefault(); } if (e.code === 'Space') { if (!e.repeat) input.jump = 0.15; e.preventDefault(); } if (e.code === 'Escape' && mode === 'play') pause(); });
+    window.addEventListener('keydown', (e) => { if (map[e.code]) { input.keys[map[e.code]] = true; e.preventDefault(); } if (e.code === 'Space') { if (!e.repeat) input.jump = 0.15; e.preventDefault(); } if (e.code === 'KeyP' && mode === 'play') pause(); });
     window.addEventListener('keyup', (e) => { if (map[e.code]) input.keys[map[e.code]] = false; });
   }
   function pause() { if (mode !== 'play') return; mode = 'pause'; $('pause').classList.remove('hidden'); window.YSDK.event('level_paused', save.level); }
@@ -701,6 +701,7 @@
 
   function loop() {
     requestAnimationFrame(loop);
+    if (window.__freeze) { clock.getDelta(); return; }
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!loaded) return;
     const rot = !$('rotate').classList.contains('hidden');
@@ -754,7 +755,7 @@
       dogsAt: () => dogs.map((d) => [d.body.pos.x, d.body.pos.z, d.state]), bananasAt: () => bananas.filter((b) => b.on).map((b) => [b.g.position.x, b.g.position.z]), jetsAt: () => jets.map((j) => [j.x, j.z, j.dir.x, j.dir.z, j.on]), eagleNow: () => { eagle.timer = 0; }, eagleState: () => eagle.state, eagleDbg: () => [eagle.state, eagle.g.position.toArray().map((v) => +v.toFixed(1)), eagle.drop.toArray()],
       place: (kind) => {
         if (kind === 'dog') { const d = dogs[0]; player.pos.set(d.home.x + d.side[1] * 5.5, GROUND + 0.1, d.home.z - d.side[0] * 5.5); return [d.home.x, d.home.z]; }
-        if (kind === 'banana') { const bn = bananas.find((b) => b.on); const v = bn.vertical; player.pos.set(bn.g.position.x - (v ? 0 : 3), bn.g.position.y + 0.1, bn.g.position.z - (v ? 3 : 0)); return v ? [0, 1] : [-1, 0]; }
+        if (kind === 'banana') { const bn = bananas.find((b) => b.on && b.vertical) || bananas.find((b) => b.on); const v = bn.vertical, back = arguments[1] || 3; player.pos.set(bn.g.position.x - (v ? 0 : back), bn.g.position.y + 0.1, bn.g.position.z - (v ? back : 0)); player.yaw = v ? 0 : Math.PI / 2; return v ? [0, 1] : [-1, 0]; }
         if (kind === 'jet') { const j = jets[0]; j.t = 3.05; player.pos.set(j.x + j.dir.x * 2.5, WALK + 0.1, j.z + j.dir.z * 2.5); return [j.x, j.z]; }
       },
       poster: (c) => {
@@ -768,6 +769,7 @@
         blocks.forEach((b) => { b.faded = false; b.mesh.traverse((m) => { if (m.isMesh) m.material = cityMat; }); });
         if (c.slip) { const bn = bananas[0]; if (bn) { bn.g.position.set(c.slip[0], GROUND + 0.05, c.slip[1]); bn.g.visible = true; } }
       },
+      step: (dt) => { update(dt); renderer.render(scene, camera); },
       toTarget: () => { player.pos.set(target.x + targetFwd[0] * 3, WALK + 0.2, target.z + targetFwd[1] * 3); return targetFwd; }, carry: CARRY, setLevel: (n) => { save.level = n; },
     };
   }
