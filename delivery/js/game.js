@@ -19,13 +19,13 @@
       next: 'Next delivery ▶', retry: 'Retry', paused: 'Paused', resume: 'Resume', restart: 'Restart level', rotate: 'Rotate your device',
       delivered: 'Delivered!', crushed: 'Parcel crushed!', crushedText: 'A car ran over your parcel…', fell: 'Parcel lost!', fellText: 'Your parcel fell into a manhole…',
       double: 'Double coins (watch ad)', winText: (c, t) => 'Coins: +' + c + ' · Time: ' + t + 's',
-      ctrlPc: '⌨️ WASD / Arrows — move · Space — jump · P — pause', ctrlTouch: '👈 Left side — move · Right button — jump', pickup: '📦 Pick up the parcel! Follow the red arrow', tip: 'Bring the parcel to the green circle! Follow the yellow arrow ➜', nextIn: (n) => 'Next delivery ▶ ' + n, eagleWarn: '🦅 Eagle! Move away!', eagleStole: '🦅 The eagle stole your parcel!', dogBit: '🐕 The dog grabbed your parcel!', slip: '🍌 Oops! Banana peel!', splash: '💦 Splash!', dogChase: '🐕 Run! Jump on something!' },
+      ctrlPc: '⌨️ WASD — move · Space — jump · Q/E or mouse drag — camera · P — pause', ctrlTouch: '👈 Left side — move · Swipe right side — camera · Button — jump', pickup: '📦 Pick up the parcel! Follow the red arrow', tip: 'Bring the parcel to the green circle! Follow the yellow arrow ➜', nextIn: (n) => 'Next delivery ▶ ' + n, eagleWarn: '🦅 Eagle! Move away!', eagleStole: '🦅 The eagle stole your parcel!', dogBit: '🐕 The dog grabbed your parcel!', slip: '🍌 Oops! Banana peel!', splash: '💦 Splash!', dogChase: '🐕 Run! Jump on something!' },
     ru: { level: 'Уровень', loading: 'Загрузка…', play: 'Играть!', intro: 'Доставь посылку через безумный город! Берегись машин и открытых люков.',
       ctrl: 'Слева — движение · Кнопка справа — прыжок · ПК: WASD + Пробел', dropped: 'Посылка упала! Подбери её!', cont: 'Продолжить за рекламу',
       next: 'Следующая доставка ▶', retry: 'Заново', paused: 'Пауза', resume: 'Продолжить', restart: 'Начать уровень заново', rotate: 'Поверни телефон',
       delivered: 'Доставлено!', crushed: 'Посылку раздавили!', crushedText: 'Машина переехала посылку…', fell: 'Посылка потеряна!', fellText: 'Посылка упала в люк…',
       double: 'Удвоить монеты (реклама)', winText: (c, t) => 'Монеты: +' + c + ' · Время: ' + t + ' с',
-      ctrlPc: '⌨️ WASD / стрелки — бег · Пробел — прыжок · P — пауза', ctrlTouch: '👈 Слева — бег · Кнопка справа — прыжок', pickup: '📦 Подними посылку! Беги по красной стрелке', tip: 'Отнеси посылку в зелёный круг! Беги по жёлтой стрелке ➜', nextIn: (n) => 'Следующая доставка ▶ ' + n, eagleWarn: '🦅 Орёл! Уходи с тени!', eagleStole: '🦅 Орёл украл посылку!', dogBit: '🐕 Собака выбила посылку!', slip: '🍌 Ой! Банановая кожура!', splash: '💦 Окатило водой!', dogChase: '🐕 Беги! Запрыгни повыше!' },
+      ctrlPc: '⌨️ WASD — бег · Пробел — прыжок · Q/E или мышь — камера · P — пауза', ctrlTouch: '👈 Слева — бег · Свайп справа — камера · Кнопка — прыжок', pickup: '📦 Подними посылку! Беги по красной стрелке', tip: 'Отнеси посылку в зелёный круг! Беги по жёлтой стрелке ➜', nextIn: (n) => 'Следующая доставка ▶ ' + n, eagleWarn: '🦅 Орёл! Уходи с тени!', eagleStole: '🦅 Орёл украл посылку!', dogBit: '🐕 Собака выбила посылку!', slip: '🍌 Ой! Банановая кожура!', splash: '💦 Окатило водой!', dogChase: '🐕 Беги! Запрыгни повыше!' },
   };
   Object.assign(TEXTS.en, {
     shift: 'Shift', playBtn: '▶ PLAY', bestStars: (n) => '⭐ ' + n + ' stars earned', newOrder: '📦 New order!',
@@ -39,7 +39,7 @@
       eagle: ['🦅', 'The Eagle', 'A shadow under you? RUN! It steals parcels.'], pizza: ['🍕', 'Hot pizza', 'Deliver fast before it gets cold!'],
       fragile: ['🏺', 'Fragile vase', 'Drop it twice and it breaks!'], heavy: ['🏋️', 'Heavy crate', 'You run slower — choose a safe route!'] },
     tutMovePc: '⌨️ Move with WASD or the arrow keys', tutMoveTouch: '👈 Drag on the left side of the screen to move',
-    tutGo: '➜ Follow the yellow arrow to the green circle', tutNice: '👍 Great! Deliver 5 orders to finish your shift', tutJump: '⤴️ Space / right button — jump',
+    tutGo: '➜ Follow the yellow arrow to the green circle', tutNice: '👍 Great! Deliver 5 orders to finish your shift', tutJump: '⤴️ Space — jump · Q/E or drag the mouse — turn the camera',
     ordersLbl: 'Orders',
   });
   Object.assign(TEXTS.ru, {
@@ -54,7 +54,7 @@
       eagle: ['🦅', 'Орёл', 'Под тобой тень? БЕГИ! Он ворует посылки.'], pizza: ['🍕', 'Горячая пицца', 'Доставь быстро, пока не остыла!'],
       fragile: ['🏺', 'Хрупкая ваза', 'Уронишь дважды — разобьётся!'], heavy: ['🏋️', 'Тяжёлый ящик', 'Бежишь медленнее — выбирай безопасный путь!'] },
     tutMovePc: '⌨️ Беги — WASD или стрелки', tutMoveTouch: '👈 Веди пальцем по левой части экрана',
-    tutGo: '➜ Беги по жёлтой стрелке к зелёному кругу', tutNice: '👍 Отлично! Доставь 5 заказов, чтобы закрыть смену', tutJump: '⤴️ Пробел / кнопка справа — прыжок',
+    tutGo: '➜ Беги по жёлтой стрелке к зелёному кругу', tutNice: '👍 Отлично! Доставь 5 заказов, чтобы закрыть смену', tutJump: '⤴️ Пробел — прыжок · Q/E или мышь — поворот камеры',
     ordersLbl: 'Заказы',
   });
   const RU_LANGS = ['ru', 'be', 'uk', 'kk', 'uz', 'ky', 'tg', 'hy', 'az', 'tt'];
@@ -107,7 +107,7 @@
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.outputEncoding = T.sRGBEncoding;
     scene = new T.Scene();
     scene.background = texCanvas(4, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#5fb4ff'); g.addColorStop(0.65, '#bfe6ff'); g.addColorStop(1, '#fff1d6'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
-    scene.fog = new T.Fog(0xd8eefc, 55, 130);
+    scene.fog = new T.Fog(0xd8eefc, 30, 95);
     camera = new T.PerspectiveCamera(50, 1, 0.3, 260);
     scene.add(new T.HemisphereLight(0xe8f4ff, 0x8a7a6a, 0.8));
     sun = new T.DirectionalLight(0xfff4e0, 0.9); sun.position.set(-10, 25, -6); sun.castShadow = true;
@@ -121,7 +121,7 @@
   let portrait = false;
   function onResize() {
     const w = window.innerWidth, h = window.innerHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.3 ? 64 : 50; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < 1.3 ? 72 : 58; camera.updateProjectionMatrix();
     const touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     $('rotate').classList.add('hidden'); portrait = h > w;
   }
@@ -255,7 +255,7 @@
       const bar = new T.Mesh(new T.BoxGeometry(0.42, 0.9, 0.42), mm); bar.position.y = 0.95; mk.add(bar); marker = mk; scene.add(mk);
       const ag = new T.Group(); const am = new T.MeshLambertMaterial({ color: 0xffd23f, emissive: 0x8a6a00 });
       const head = new T.Mesh(new T.ConeGeometry(0.32, 0.6, 3), am); head.rotation.x = Math.PI / 2; head.position.z = 0.5; ag.add(head);
-      const tail = new T.Mesh(new T.BoxGeometry(0.18, 0.08, 0.55), am); tail.position.z = 0.0; ag.add(tail); gps = ag; scene.add(ag);
+      const tail = new T.Mesh(new T.BoxGeometry(0.18, 0.08, 0.55), am); tail.position.z = 0.0; ag.add(tail); ag.scale.setScalar(1.5); gps = ag; scene.add(ag);
     }
     ring.position.set(target.x, WALK + 0.04, target.z); marker.position.set(target.x, WALK + 4.2, target.z);
     // люки
@@ -550,9 +550,15 @@
     safePos = startPos.clone(); levelTime = 0; runCoins = 0; mode = 'play';
     $('lvl').textContent = save.level; $('coins').textContent = save.coins; $('parcel-alert').classList.add('hidden');
     ['start', 'end', 'pause'].forEach((id) => $(id).classList.add('hidden'));
-    camera.position.set(player.pos.x, 12, player.pos.z - 10);
     placeRecipient(null); renderHearts();
     newOrder(true);
+    { // курьер стоит у двери: камеру ставим вдоль тротуара, лицом в сторону адреса
+      let f0 = cityFronts[0], bd = 1e9; for (const f of cityFronts) { const d = Math.hypot(f.x - startPos.x, f.z - startPos.z); if (d < bd) { bd = d; f0 = f; } }
+      const sx = -f0.fwd[1], sz = f0.fwd[0], sg = (target.x - startPos.x) * sx + (target.z - startPos.z) * sz >= 0 ? 1 : -1;
+      camYaw = player.yaw = Math.atan2(sx * sg, sz * sg); camDist = 6.6;
+      player.pos.x += f0.fwd[0] * 0.6; player.pos.z += f0.fwd[1] * 0.6;
+    }
+    camera.position.set(player.pos.x - Math.sin(camYaw) * 6.6, player.pos.y + 3.7, player.pos.z - Math.cos(camYaw) * 6.6);
     window.YSDK.event('level_started', save.level);
     tut = save.level === 1 ? 0 : -1; tutT = 0;
     if (tut === 0) { const pc = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; showTip(pc ? L.tutMovePc : L.tutMoveTouch, 0); }
@@ -652,7 +658,7 @@
     // HUD: расстояние до адреса
     const lostP = parcel.state === 'free' || parcel.state === 'eagle'; const src = lostP ? parcel.pos : player.pos;
     $('dist').textContent = Math.round(Math.hypot(target.x - src.x, target.z - src.z) / 1.1) + ' m';
-    if (gps) { gps.visible = mode === 'play'; const p = player.pos; gps.position.set(p.x, p.y + 2.25, p.z); const goal = lostP ? parcel.pos : target; gps.rotation.y = Math.atan2(goal.x - p.x, goal.z - p.z); gps.children.forEach((m) => m.material.color.setHex(lostP ? 0xff5a5a : 0xffd23f)); }
+    if (gps) { gps.visible = mode === 'play'; const p = player.pos; const goal = lostP ? parcel.pos : target, ga = Math.atan2(goal.x - p.x, goal.z - p.z); gps.position.set(p.x + Math.sin(ga) * 1.25, p.y + 0.18 + Math.sin(clock.elapsedTime * 6) * 0.05, p.z + Math.cos(ga) * 1.25); gps.rotation.y = ga; gps.children.forEach((m) => m.material.color.setHex(lostP ? 0xff5a5a : 0xffd23f)); }
   }
 
   function updatePlayer(dt) {
@@ -664,7 +670,10 @@
     const ctrl = stun > 0 ? 0.12 : 1;
     const a = 1 - Math.exp(-(p.grounded ? 14 : 6) * dt * ctrl);
     const heavy = carrying && order && order.type === 'heavy', spd = SPEED * (heavy ? 0.7 : 1);
-    p.vel.x += (-ix * spd - p.vel.x) * a; p.vel.z += (iy * spd - p.vel.z) * a;
+    const fx = Math.sin(camYaw), fz = Math.cos(camYaw), mx = fx * iy - fz * ix, mz = fz * iy + fx * ix;
+    p.vel.x += (mx * spd - p.vel.x) * a; p.vel.z += (mz * spd - p.vel.z) * a;
+    // камера плавно заходит за спину, когда бежим не «на камеру»
+    if (stun <= 0 && Math.hypot(ix, iy) > 0.2 && mode === 'play') { let d = p.yaw - camYaw; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; if (Math.abs(d) < 2.3) camYaw += d * Math.min(1, dt * 1.7); }
     p.vel.y -= G * dt;
     p.coyote = p.grounded ? 0.12 : Math.max(0, (p.coyote || 0) - dt);
     if (input.jump > 0) input.jump -= dt;
@@ -799,14 +808,25 @@
 
   // ---- Камера и прозрачность домов ----
   const camT = new T.Vector3(), lookT = new T.Vector3();
+  let camYaw = 0, camDist = 6.5;
+  const camRay = new T.Ray(), camBox = new T.Box3();
   function updateCamera(dt) {
     if (!player) return;
     if (window.__camLock) { camera.position.fromArray(window.__camLock[0]); camera.lookAt(tmpV.fromArray(window.__camLock[1])); return; }
-    const p = player.pos;
-    if (portrait) camT.set(p.x, GROUND + 21, p.z - 9.5); else camT.set(p.x, GROUND + 15.5, p.z - 8.6);
-    camera.position.lerp(camT, 1 - Math.exp(-5 * dt));
-    lookT.set(p.x, GROUND + 0.6, p.z + 1.2); camera.lookAt(lookT);
-    if (camShake > 0) { camShake -= dt; camera.position.x += (Math.random() - 0.5) * camShake * 0.6; camera.position.y += (Math.random() - 0.5) * camShake * 0.6; }
+    if (mode === 'menu') camYaw += dt * 0.25;
+    camYaw += (input.keys.camL ? 1 : 0) * dt * 2.2 - (input.keys.camR ? 1 : 0) * dt * 2.2;
+    const p = player.pos, fx = Math.sin(camYaw), fz = Math.cos(camYaw);
+    const want = portrait ? 8.2 : 6.6, hgt = portrait ? 4.6 : 3.7;
+    // не даём камере уйти внутрь домов
+    const head = tmpV2.set(p.x, p.y + 1.5, p.z); camRay.origin.copy(head); camRay.direction.set(-fx, (hgt - 1.5) / want, -fz).normalize();
+    let free = want * 1.18;
+    for (const b of blocks) { if (Math.abs(b.box.min.x - p.x) > 18 || Math.abs(b.box.min.z - p.z) > 18) continue; camBox.copy(b.box).expandByScalar(0.35); const hit = camRay.intersectBox(camBox, tmpV); if (hit) { const d = hit.distanceTo(head); if (d < free) free = d; } }
+    const dist = Math.max(1.6, Math.min(want, free / 1.18 - 0.2));
+    camDist += (dist - camDist) * Math.min(1, dt * (dist < camDist ? 14 : 3));
+    camT.set(p.x - fx * camDist, p.y + 1.5 + (hgt - 1.5) * camDist / want, p.z - fz * camDist);
+    camera.position.lerp(camT, 1 - Math.exp(-9 * dt));
+    lookT.set(p.x + fx * 2.6, p.y + 1.15, p.z + fz * 2.6); camera.lookAt(lookT);
+    if (camShake > 0) { camShake -= dt; camera.position.x += (Math.random() - 0.5) * camShake * 0.5; camera.position.y += (Math.random() - 0.5) * camShake * 0.5; }
     sun.position.set(p.x - 10, 25, p.z - 6); sun.target.position.set(p.x, 0, p.z + 4);
   }
   const ray = new T.Ray();
@@ -826,17 +846,21 @@
     const joy = $('joy'), knob = $('joy-knob'); let jid = null, jx = 0, jy = 0; const R = 55;
     const app = $('app');
     app.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button') || mode !== 'play' || e.pointerType === 'mouse') return;
-      if (e.clientX < window.innerWidth * 0.55 && jid === null) { jid = e.pointerId; jx = e.clientX; jy = e.clientY; joy.style.left = jx + 'px'; joy.style.top = jy + 'px'; joy.classList.remove('hidden'); knob.style.transform = ''; }
-      else input.jump = 0.15;
+      if (e.target.closest('button') || e.target.closest('.screen') || (mode !== 'play' && mode !== 'menu')) return;
+      if (e.pointerType === 'mouse' || e.clientX >= window.innerWidth * 0.55 || jid !== null) { rot = { id: e.pointerId, x: e.clientX, moved: 0, touch: e.pointerType !== 'mouse' }; return; }
+      jid = e.pointerId; jx = e.clientX; jy = e.clientY; joy.style.left = jx + 'px'; joy.style.top = jy + 'px'; joy.classList.remove('hidden'); knob.style.transform = '';
     });
+    let rot = null;
+    app.addEventListener('pointermove', (e) => { if (!rot || e.pointerId !== rot.id) return; const dx = e.clientX - rot.x; rot.x = e.clientX; rot.moved += Math.abs(dx); camYaw -= dx * 0.008; });
+    const endR = (e) => { if (!rot || e.pointerId !== rot.id) return; if (rot.touch && rot.moved < 12 && mode === 'play') input.jump = 0.15; rot = null; };
+    app.addEventListener('pointerup', endR); app.addEventListener('pointercancel', endR);
     app.addEventListener('pointermove', (e) => { if (e.pointerId !== jid) return; let dx = e.clientX - jx, dy = e.clientY - jy; const d = Math.hypot(dx, dy); if (d > R) { dx *= R / d; dy *= R / d; } knob.style.transform = `translate(${dx}px,${dy}px)`; input.x = dx / R; input.y = -dy / R; });
     const endJ = (e) => { if (e.pointerId !== jid) return; jid = null; input.x = 0; input.y = 0; joy.classList.add('hidden'); };
     app.addEventListener('pointerup', endJ); app.addEventListener('pointercancel', endJ);
     const jb = $('btn-jump');
     jb.addEventListener('pointerdown', (e) => { e.preventDefault(); input.jump = 0.15; jb.classList.add('on'); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => jb.addEventListener(ev, () => jb.classList.remove('on')));
-    const map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down' };
+    const map = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', KeyQ: 'camL', KeyE: 'camR' };
     window.addEventListener('keydown', (e) => { if (map[e.code]) { input.keys[map[e.code]] = true; e.preventDefault(); } if (e.code === 'Space') { if (!e.repeat) input.jump = 0.15; e.preventDefault(); } if (e.code === 'KeyP' && mode === 'play') pause(); });
     window.addEventListener('keyup', (e) => { if (map[e.code]) input.keys[map[e.code]] = false; });
   }
