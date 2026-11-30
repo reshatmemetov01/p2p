@@ -15,13 +15,13 @@
   // ---- Языки ----
   const TEXTS = {
     en: { level: 'Level', loading: 'Loading…', play: 'Play!', intro: 'Deliver the parcel across the crazy city! Watch out for cars and open manholes.',
-      ctrl: 'Left side: move · Right button: jump · PC: WASD + Space', dropped: 'Parcel dropped! Pick it up!', cont: 'Continue (watch ad)',
+      ctrl: 'PC: WASD — move · Space — jump · Q/E — camera · Mobile: joystick + button', menuBtn: '☰ Menu', dropped: 'Parcel dropped! Pick it up!', cont: 'Continue (watch ad)',
       next: 'Next delivery ▶', retry: 'Retry', paused: 'Paused', resume: 'Resume', restart: 'Restart level', rotate: 'Rotate your device',
       delivered: 'Delivered!', crushed: 'Parcel crushed!', crushedText: 'A car ran over your parcel…', fell: 'Parcel lost!', fellText: 'Your parcel fell into a manhole…',
       double: 'Double coins (watch ad)', winText: (c, t) => 'Coins: +' + c + ' · Time: ' + t + 's',
       ctrlPc: '⌨️ WASD — move · Space — jump · Q/E or mouse drag — camera · P — pause', ctrlTouch: '👈 Left side — move · Swipe right side — camera · Button — jump', pickup: '📦 Pick up the parcel! Follow the red arrow', tip: 'Bring the parcel to the green circle! Follow the yellow arrow ➜', nextIn: (n) => 'Next delivery ▶ ' + n, eagleWarn: '🦅 Eagle! Move away!', eagleStole: '🦅 The eagle stole your parcel!', dogBit: '🐕 The dog grabbed your parcel!', slip: '🍌 Oops! Banana peel!', splash: '💦 Splash!', dogChase: '🐕 Run! Jump on something!' },
     ru: { level: 'Уровень', loading: 'Загрузка…', play: 'Играть!', intro: 'Доставь посылку через безумный город! Берегись машин и открытых люков.',
-      ctrl: 'Слева — движение · Кнопка справа — прыжок · ПК: WASD + Пробел', dropped: 'Посылка упала! Подбери её!', cont: 'Продолжить за рекламу',
+      ctrl: 'ПК: WASD — бег · Пробел — прыжок · Q/E — камера · Телефон: джойстик + кнопка', menuBtn: '☰ Меню', dropped: 'Посылка упала! Подбери её!', cont: 'Продолжить за рекламу',
       next: 'Следующая доставка ▶', retry: 'Заново', paused: 'Пауза', resume: 'Продолжить', restart: 'Начать уровень заново', rotate: 'Поверни телефон',
       delivered: 'Доставлено!', crushed: 'Посылку раздавили!', crushedText: 'Машина переехала посылку…', fell: 'Посылка потеряна!', fellText: 'Посылка упала в люк…',
       double: 'Удвоить монеты (реклама)', winText: (c, t) => 'Монеты: +' + c + ' · Время: ' + t + ' с',
@@ -42,6 +42,13 @@
       puddles: ['💧', 'Puddles', 'Super slippery! Hard to stop or turn.'], stack: ['📦', 'Parcel stacks', 'Carry several at once. Sharp turns make the stack wobble and fall!'],
       tramps: ['🟦', 'Trampolines', 'Bounce onto the rooftops and take a shortcut!'], skaters: ['🛹', 'Skaters', "They don't look where they go. Dodge!"],
       crane: ['🏗️', 'Construction site', 'A swinging crane load. Time your run!'] },
+    lvlUp: 'LEVEL UP!', ranks: ['Rookie', 'Runner', 'Pro Courier', 'Speed Demon', 'City Legend'], shop: '🛒 Shop', daily: '🎁 Daily', missions: '📋 Tasks',
+    skins: 'Couriers', upgrades: 'Upgrades', select: 'Select', selected: '✔ Selected', max: 'MAX', close: 'Close', claim: 'Claim', claimed: '✔',
+    skinNames: { courier: 'Courier', hooded: 'Ninja', knight: 'Knight', barbarian: 'Viking', mage: 'Wizard' },
+    upNames: { speed: ['👟', 'Fast shoes', '+5% run speed'], grip: ['🧤', 'Grip gloves', '12% chance to keep the parcel when hit'], magnet: ['🧲', 'Coin magnet', 'Collect coins from farther away'], time: ['⏱️', 'Express badge', '+2 seconds for every order'] },
+    dailyTitle: 'Daily reward', dayN: (n) => 'Day ' + n, dailyClaim: (n) => 'Claim +' + n + ' ◆', dailyX2: 'Claim ×2 (watch ad)', comeBack: 'Come back tomorrow for a bigger reward!',
+    msTitle: 'Daily tasks', ms: { deliver: (n) => 'Deliver ' + n + ' orders', stars3: (n) => 'Get ★★★ ' + n + ' times', pizza: (n) => 'Deliver ' + n + ' pizzas', coins: (n) => 'Collect ' + n + ' street coins', scooter: (n) => 'Ride a scooter ' + n + ' times', tramp: (n) => 'Bounce on a trampoline ' + n + ' times', shift: (n) => 'Complete ' + n + ' shifts', noharm: () => 'Finish a shift without losing a heart' },
+    taskDone: '📋 Task complete!', wheel: '🎡 Spin the bonus wheel (ad)', wheelWin: (m, n) => '×' + m + '! +' + n + ' ◆', grip: '🧤 Grip! Parcel saved',
     pickupGo: '🏪 Go to the blue point to pick up the order', picked: '📦 Picked up!', lostOne: '📦 −1 parcel fell off!', crash: '🛴 CRASH!',
     tutMovePc: '⌨️ Move with WASD or the arrow keys', tutMoveTouch: '👈 Drag on the left side of the screen to move',
     tutGo: '➜ Follow the yellow arrow to the green circle', tutNice: '👍 Great! Deliver 5 orders to finish your shift', tutJump: '⤴️ Space — jump · Q/E or drag the mouse — turn the camera',
@@ -62,6 +69,13 @@
       puddles: ['💧', 'Лужи', 'Очень скользко! Трудно остановиться и повернуть.'], stack: ['📦', 'Стопки посылок', 'Несёшь сразу несколько. На резких поворотах стопка качается и падает!'],
       tramps: ['🟦', 'Батуты', 'Прыгай на крыши и срезай путь!'], skaters: ['🛹', 'Скейтеры', 'Не смотрят, куда едут. Уворачивайся!'],
       crane: ['🏗️', 'Стройка', 'Груз крана качается. Выбирай момент!'] },
+    lvlUp: 'НОВЫЙ УРОВЕНЬ!', ranks: ['Новичок', 'Бегун', 'Профи', 'Демон скорости', 'Легенда города'], shop: '🛒 Магазин', daily: '🎁 Награда', missions: '📋 Задания',
+    skins: 'Курьеры', upgrades: 'Улучшения', select: 'Выбрать', selected: '✔ Выбран', max: 'МАКС', close: 'Закрыть', claim: 'Забрать', claimed: '✔',
+    skinNames: { courier: 'Курьер', hooded: 'Ниндзя', knight: 'Рыцарь', barbarian: 'Викинг', mage: 'Волшебник' },
+    upNames: { speed: ['👟', 'Быстрые кроссовки', '+5% к скорости'], grip: ['🧤', 'Цепкие перчатки', '12% шанс не уронить посылку при ударе'], magnet: ['🧲', 'Магнит для монет', 'Собираешь монеты издалека'], time: ['⏱️', 'Значок «Экспресс»', '+2 секунды на каждый заказ'] },
+    dailyTitle: 'Ежедневная награда', dayN: (n) => 'День ' + n, dailyClaim: (n) => 'Забрать +' + n + ' ◆', dailyX2: 'Забрать ×2 (реклама)', comeBack: 'Заходи завтра — награда будет больше!',
+    msTitle: 'Задания на сегодня', ms: { deliver: (n) => 'Доставь ' + n + ' заказов', stars3: (n) => 'Получи ★★★ ' + n + ' раз', pizza: (n) => 'Доставь ' + n + ' пиццы', coins: (n) => 'Собери ' + n + ' монет на улицах', scooter: (n) => 'Прокатись на самокате ' + n + ' раза', tramp: (n) => 'Прыгни на батуте ' + n + ' раза', shift: (n) => 'Закрой ' + n + ' смены', noharm: () => 'Закрой смену без потери сердец' },
+    taskDone: '📋 Задание выполнено!', wheel: '🎡 Крутить колесо бонуса (реклама)', wheelWin: (m, n) => '×' + m + '! +' + n + ' ◆', grip: '🧤 Удержал посылку!',
     pickupGo: '🏪 Беги к синей точке — забери заказ', picked: '📦 Заказ у тебя!', lostOne: '📦 −1 посылка упала!', crash: '🛴 АВАРИЯ!',
     tutMovePc: '⌨️ Беги — WASD или стрелки', tutMoveTouch: '👈 Веди пальцем по левой части экрана',
     tutGo: '➜ Беги по жёлтой стрелке к зелёному кругу', tutNice: '👍 Отлично! Доставь 5 заказов, чтобы закрыть смену', tutJump: '⤴️ Пробел — прыжок · Q/E или мышь — поворот камеры',
@@ -78,9 +92,102 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => { const v = L[el.getAttribute('data-i18n')]; if (typeof v === 'string') el.textContent = v; });
   }
 
-  let save = { level: 1, coins: 0, stars: 0 };
+  let save = { level: 1, coins: 0, stars: 0, xp: 0, clvl: 1, skin: 'courier', owned: ['courier'], up: { speed: 0, grip: 0, magnet: 0, time: 0 }, daily: { last: '', streak: 0, claimedDay: '' }, ms: { day: '', list: [] } };
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) save = Object.assign(save, s); } catch (e) {}
+  const dayStr = (d) => { d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
+
+
+  // ---- Прогресс: уровень курьера, магазин, награды, задания ----
+  const SKINS = [{ id: 'courier', ico: '📦', cost: 0 }, { id: 'hooded', ico: '🥷', cost: 400 }, { id: 'knight', ico: '🛡️', cost: 900 }, { id: 'barbarian', ico: '🪓', cost: 1500 }, { id: 'mage', ico: '🧙', cost: 2500 }];
+  const UPG = { speed: { max: 5, cost: (l) => 150 + l * 170 }, grip: { max: 5, cost: (l) => 200 + l * 220 }, magnet: { max: 4, cost: (l) => 160 + l * 180 }, time: { max: 5, cost: (l) => 140 + l * 160 } };
+  const DAILY = [50, 80, 120, 160, 220, 300, 600];
+  const xpNeed = (l) => 80 + (l - 1) * 50;
+  const rank = (l) => L.ranks[Math.min(L.ranks.length - 1, Math.floor((l - 1) / 5))];
+  function addXP(n) {
+    save.xp += n; let up = false;
+    while (save.xp >= xpNeed(save.clvl)) { save.xp -= xpNeed(save.clvl); save.clvl++; up = true; save.coins += 40 * save.clvl; }
+    if (up) later(0.9, () => { banner('⭐ ' + L.lvlUp, rank(save.clvl) + ' · ' + save.clvl + ' · +' + 40 * save.clvl + ' ◆'); if (window.GameAudio) GameAudio.sfx('win'); });
+    persist(); renderXP();
+  }
+  function renderXP() {
+    const pc = Math.min(100, save.xp / xpNeed(save.clvl) * 100);
+    document.querySelectorAll('.xp-lvl').forEach((e) => { e.textContent = save.clvl; }); document.querySelectorAll('.xp-rank').forEach((e) => { e.textContent = rank(save.clvl); });
+    document.querySelectorAll('.xp-fill').forEach((e) => { e.style.width = pc + '%'; }); document.querySelectorAll('.coin-total').forEach((e) => { e.textContent = save.coins; });
+  }
+  // задания
+  const MS_POOL = [{ id: 'deliver', n: 8, r: 120 }, { id: 'stars3', n: 5, r: 150 }, { id: 'pizza', n: 3, r: 120, lv: 2 }, { id: 'coins', n: 25, r: 100 }, { id: 'scooter', n: 2, r: 150, lv: 3 }, { id: 'tramp', n: 2, r: 150, lv: 5 }, { id: 'shift', n: 2, r: 180 }, { id: 'noharm', n: 1, r: 200 }];
+  function ensureMissions() {
+    if (save.ms.day === dayStr() && save.ms.list.length) return;
+    const pool = MS_POOL.filter((m) => !m.lv || m.lv <= save.level).sort(() => Math.random() - 0.5).slice(0, 3);
+    save.ms = { day: dayStr(), list: pool.map((m) => ({ id: m.id, n: m.n, r: m.r, p: 0, done: false, got: false })) }; persist();
+  }
+  function track(id, k) {
+    ensureMissions(); let changed = false;
+    save.ms.list.forEach((m) => { if (m.id !== id || m.done) return; m.p = Math.min(m.n, m.p + (k || 1)); changed = true; if (m.p >= m.n) { m.done = true; later(0.4, () => showAlert(L.taskDone + ' ' + L.ms[m.id](m.n), 2.5)); } });
+    if (changed) { persist(); renderMenuDots(); }
+  }
+  function renderMenuDots() {
+    ensureMissions();
+    $('dot-ms').classList.toggle('hidden', !save.ms.list.some((m) => m.done && !m.got));
+    $('dot-daily').classList.toggle('hidden', save.daily.claimedDay === dayStr());
+  }
+  function openPanel(id) { ['shop', 'dailyp', 'msp'].forEach((x) => $(x).classList.toggle('hidden', x !== id)); if (window.GameAudio) GameAudio.sfx('click'); }
+  function closePanels() { ['shop', 'dailyp', 'msp'].forEach((x) => $(x).classList.add('hidden')); renderXP(); renderMenuDots(); }
+  function renderMissions() {
+    ensureMissions();
+    $('ms-list').innerHTML = save.ms.list.map((m, i) => '<div class="ms-row"><div class="ms-info"><b>' + L.ms[m.id](m.n) + '</b><div class="ms-bar"><div style="width:' + (m.p / m.n * 100) + '%"></div></div><small>' + m.p + '/' + m.n + ' · +' + m.r + ' ◆</small></div>' +
+      '<button class="ms-btn" data-i="' + i + '" ' + (m.done && !m.got ? '' : 'disabled') + '>' + (m.got ? L.claimed : L.claim) + '</button></div>').join('');
+    $('ms-list').querySelectorAll('button').forEach((b) => b.onclick = () => { const m = save.ms.list[+b.dataset.i]; if (!m.done || m.got) return; m.got = true; save.coins += m.r; persist(); if (window.GameAudio) GameAudio.sfx('coin'); renderMissions(); renderXP(); renderMenuDots(); });
+  }
+  function renderDaily() {
+    const today = dayStr(), y = new Date(); y.setDate(y.getDate() - 1);
+    const can = save.daily.claimedDay !== today;
+    let streak = save.daily.streak; if (can) streak = save.daily.last === dayStr(y) ? (streak % 7) + 1 : 1;
+    $('daily-days').innerHTML = DAILY.map((v, i) => '<div class="dd ' + (i + 1 < streak || (!can && i + 1 === streak) ? 'got' : i + 1 === streak ? 'now' : '') + '"><small>' + L.dayN(i + 1) + '</small><b>' + (i === 6 ? '💰' : '◆') + '</b><span>' + v + '</span></div>').join('');
+    const v = DAILY[streak - 1];
+    const b1 = $('daily-claim'), b2 = $('daily-x2'); b1.classList.toggle('hidden', !can); b2.classList.toggle('hidden', !can); $('daily-note').textContent = can ? '' : L.comeBack;
+    b1.textContent = L.dailyClaim(v); b2.textContent = L.dailyX2;
+    const give = (mult) => { save.daily = { last: today, streak, claimedDay: today }; save.coins += v * mult; persist(); if (window.GameAudio) GameAudio.sfx('win'); renderDaily(); renderXP(); renderMenuDots(); };
+    b1.onclick = () => give(1); b2.onclick = () => window.YSDK.showRewarded(() => give(2));
+  }
+  function renderShop(tab) {
+    tab = tab || renderShop.tab || 'skins'; renderShop.tab = tab;
+    document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.t === tab));
+    const box = $('shop-items');
+    if (tab === 'skins') {
+      box.innerHTML = SKINS.map((k) => { const own = save.owned.indexOf(k.id) >= 0, sel = save.skin === k.id;
+        return '<div class="skin ' + (sel ? 'sel' : '') + '"><div class="sk-ico">' + k.ico + '</div><b>' + L.skinNames[k.id] + '</b><button data-k="' + k.id + '" ' + (!own && save.coins < k.cost || sel ? 'disabled' : '') + '>' + (sel ? L.selected : own ? L.select : '◆ ' + k.cost) + '</button></div>'; }).join('');
+      box.querySelectorAll('button').forEach((b) => b.onclick = () => { const k = SKINS.find((q) => q.id === b.dataset.k); if (save.owned.indexOf(k.id) < 0) { if (save.coins < k.cost) return; save.coins -= k.cost; save.owned.push(k.id); if (window.GameAudio) GameAudio.sfx('coin'); } save.skin = k.id; persist(); applySkin(); renderShop(); renderXP(); });
+    } else {
+      box.innerHTML = Object.keys(UPG).map((k) => { const l = save.up[k] || 0, mx = l >= UPG[k].max, c = UPG[k].cost(l), t = L.upNames[k];
+        return '<div class="upg"><div class="ic">' + t[0] + '</div><div class="info"><b>' + t[1] + '</b><div class="pips">' + '●'.repeat(l) + '<i>' + '●'.repeat(UPG[k].max - l) + '</i></div><small>' + t[2] + '</small></div><button data-k="' + k + '" ' + (mx || save.coins < c ? 'disabled' : '') + '>' + (mx ? L.max : '◆ ' + c) + '</button></div>'; }).join('');
+      box.querySelectorAll('button').forEach((b) => b.onclick = () => { const k = b.dataset.k, c = UPG[k].cost(save.up[k] || 0); if (save.coins < c) return; save.coins -= c; save.up[k] = (save.up[k] || 0) + 1; persist(); if (window.GameAudio) GameAudio.sfx('coin'); renderShop(); renderXP(); });
+    }
+    $('shop-coins').textContent = save.coins;
+  }
+  const skinCache = {};
+  function applySkin() {
+    const id = save.skin || 'courier';
+    const swap = (g) => { if (!player) return; const old = player.ch; scene.remove(old.root); player.ch = makeCourier(g.scene, g.animations); player.ch.root.position.copy(player.pos); player.ch.root.rotation.y = player.yaw; play(player.ch, 'Idle', 0); };
+    if (id === 'courier') { swap({ scene: courierTmpl, animations: courierClips }); return; }
+    if (skinCache[id]) { swap(skinCache[id]); return; }
+    const done = (g) => { g.scene.traverse((m) => { if (m.isMesh && m.material.map) m.material.map.encoding = T.sRGBEncoding; }); skinCache[id] = g; if (save.skin === id) swap(g); };
+    const loader = new T.GLTFLoader(), key = 'SKIN_' + id.toUpperCase() + '_B64';
+    if (window.__skinScripts) { if (window[key]) { const bin = atob(window[key]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); loader.parse(u.buffer, '', done); } else { const sc = document.createElement('script'); sc.src = 'js/skin-' + id + '.js'; sc.onload = () => applySkin(); document.head.appendChild(sc); } }
+    else loader.load('assets/skin-' + id + '.glb', done);
+  }
+  // колесо бонуса
+  const WHEEL = [2, 3, 2, 5, 2, 3, 2, 4];
+  function spinWheel(base, onDone) {
+    const w = $('wheel'), strip = $('wheel-strip'); w.classList.remove('hidden');
+    const idx = Math.floor(Math.random() * WHEEL.length), m = WHEEL[idx], items = []; for (let i = 0; i < 5; i++) WHEEL.forEach((v) => items.push(v));
+    strip.innerHTML = items.map((v) => '<span class="wv' + (v >= 4 ? ' hot' : '') + '">×' + v + '</span>').join(''); strip.style.transition = 'none'; strip.style.transform = 'translateX(0)'; void strip.offsetWidth;
+    const target = (4 * WHEEL.length + idx) * 70 - (w.clientWidth / 2 - 35);
+    strip.style.transition = 'transform 2.6s cubic-bezier(.12,.7,.2,1)'; strip.style.transform = 'translateX(' + (-target) + 'px)';
+    let ticks = 0; const iv = setInterval(() => { if (window.GameAudio) GameAudio.sfx('click'); if (++ticks > 12) clearInterval(iv); }, 160);
+    setTimeout(() => { const extra = base * (m - 1); save.coins += extra; persist(); if (window.GameAudio) GameAudio.sfx('win'); onDone(m, base * m); renderXP(); }, 2750);
+  }
 
   // ---- Смены ----
   const ORDERS = 5;
@@ -558,14 +665,14 @@
       tr.t = Math.max(0, tr.t - dt); tr.pad.scale.y = 1 - tr.t * 3;
       if (mode === 'play' && player.vel.y <= 0 && Math.hypot(tr.x - player.pos.x, tr.z - player.pos.z) < 0.75 && player.pos.y < WALK + 0.45 && !riding) {
         player.vel.y = Math.sqrt(2 * G * (tr.top - player.pos.y + 1.6)); player.grounded = false; player.pos.y = WALK + 0.3; tr.t = 0.3;
-        player.tramp = tr; player.vel.x = 0; player.vel.z = 0; play(player.ch, 'Jump_Start', 0.05); player.jumpT = 0.3;
+        player.tramp = tr; track('tramp'); player.vel.x = 0; player.vel.z = 0; play(player.ch, 'Jump_Start', 0.05); player.jumpT = 0.3;
         if (window.GameAudio) GameAudio.sfx('power');
       }
     }
     // сесть на самокат
     if (!riding && mode === 'play' && stun <= 0) for (const sc of scooters) {
       if (!sc.on || Math.hypot(sc.x - player.pos.x, sc.z - player.pos.z) > 1.1 || player.pos.y > WALK + 0.5) continue;
-      sc.on = false; scene.remove(sc.g); riding = sc; player.ch.root.add(sc.g); sc.g.position.set(0, 0, 0); sc.g.rotation.set(0, 0, 0); sc.g.scale.setScalar(1 / player.ch.root.scale.x);
+      sc.on = false; scene.remove(sc.g); riding = sc; track('scooter'); player.ch.root.add(sc.g); sc.g.position.set(0, 0, 0); sc.g.rotation.set(0, 0, 0); sc.g.scale.setScalar(1 / player.ch.root.scale.x);
       showAlert('🛴 ' + L.hz.scooter[1] + '!', 1.5); if (window.GameAudio) GameAudio.sfx('power'); break;
     }
   }
@@ -605,13 +712,14 @@
   }
 
   // ---- Персонаж ----
-  function makeCourier() {
-    const root = T.SkeletonUtils.clone(courierTmpl); root.scale.setScalar(COURIER_H / 2.19);
+  function makeCourier(tmpl, clips) {
+    tmpl = tmpl || courierTmpl; clips = clips || courierClips;
+    const root = T.SkeletonUtils.clone(tmpl); root.scale.setScalar(COURIER_H / 2.19);
     const bones = {};
     root.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.frustumCulled = false; if (/Crossbow|Knife|Dagger/i.test(m.name)) m.visible = false; } if (m.isBone) bones[m.name] = m; });
     scene.add(root);
     const mixer = new T.AnimationMixer(root), act = {};
-    courierClips.forEach((c) => { act[c.name] = mixer.clipAction(c); });
+    clips.forEach((c) => { act[c.name] = mixer.clipAction(c); });
     ['Jump_Start', 'Jump_Land', 'Hit_A', 'PickUp'].forEach((n) => { if (act[n]) { act[n].setLoop(T.LoopOnce); act[n].clampWhenFinished = true; } });
     return { root, mixer, act, cur: null, bones };
   }
@@ -705,7 +813,7 @@
     }
     target.set(best.x, WALK, best.z); targetFwd = best.fwd;
     const path = path0 + (pickF ? Math.abs(target.x - pickF.x) + Math.abs(target.z - pickF.z) : Math.abs(target.x - p.x) + Math.abs(target.z - p.z));
-    let limit = path / 3.6 + 9; if (type === 'pizza') limit *= 0.8; if (type === 'heavy') limit *= 1.35;
+    let limit = path / 3.6 + 9 + (save.up.time || 0) * 2; if (type === 'pizza') limit *= 0.8; if (type === 'heavy') limit *= 1.35;
     const count = has(save.level, 'stack') && type !== 'heavy' ? Math.min(2 + Math.floor(Math.random() * (save.level >= 8 ? 3 : 2)), 4) : 1;
     order = { type, limit: Math.round(limit + (count - 1) * 3), t: 0, drops: 0, late: false, count, lost: 0, phase: pickF ? 'pickup' : 'deliver', pickF };
     parcelLook(type); stack.forEach((m) => scene.remove(m)); stack = []; sway = 0;
@@ -764,11 +872,13 @@
   function hitPlayer(dir, power) {
     if (stun > 0 || mode !== 'play') return;
     if (riding) { const sc = riding; riding = null; player.ch.root.remove(sc.g); sc.g.scale.setScalar(1); sc.g.position.copy(player.pos); scene.add(sc.g); levelObjs.push(sc.g); fx.push({ m: sc.g, v: new T.Vector3(dir.x * 5, 6, dir.z * 5), life: 1.4, spin: 9 }); banner(L.crash); }
-    if (carrying && stack.length) { dropTopOfStack(); while (stack.length && Math.random() < 0.35) dropTopOfStack(); }
+    const gripSave = carrying && Math.random() < (save.up.grip || 0) * 0.12;
+    if (carrying && stack.length && !gripSave) { dropTopOfStack(); while (stack.length && Math.random() < 0.35) dropTopOfStack(); }
     stun = 1.0; camShake = 0.45; const pw = power || 9;
     player.vel.set(dir.x * pw, 8, dir.z * pw);
     play(player.ch, 'Hit_A', 0.05);
-    if (carrying) {
+    if (gripSave) showAlert(L.grip, 1.5);
+    else if (carrying) {
       carrying = false; parcel.state = 'free'; parcel.pickCd = 0.7;
       parcel.vel.set(dir.x * pw * 0.7 + (Math.random() - 0.5) * 2, 9, dir.z * pw * 0.7 + (Math.random() - 0.5) * 2);
       parcel.spin.set(Math.random() * 10 - 5, Math.random() * 10 - 5, Math.random() * 10 - 5);
@@ -814,7 +924,7 @@
     if (mode === 'win') { ix = 0; iy = 0; }
     const ctrl = stun > 0 ? 0.12 : 1;
     const wet = p.grounded && inPuddle(p.pos.x, p.pos.z), a = 1 - Math.exp(-(wet ? 0.9 : riding ? 3.2 : p.grounded ? 14 : 6) * dt * ctrl);
-    const heavy = carrying && order && order.type === 'heavy', spd = SPEED * (riding ? 1.85 : 1) * (heavy ? 0.7 : 1);
+    const heavy = carrying && order && order.type === 'heavy', spd = SPEED * (1 + (save.up.speed || 0) * 0.05) * (riding ? 1.85 : 1) * (heavy ? 0.7 : 1);
     const fx = Math.sin(camYaw), fz = Math.cos(camYaw), mx = fx * iy - fz * ix, mz = fz * iy + fx * ix;
     p.vel.x += (mx * spd - p.vel.x) * a; p.vel.z += (mz * spd - p.vel.z) * a;
     // камера плавно заходит за спину, когда бежим не «на камеру»
@@ -844,8 +954,9 @@
     ch.mixer.update(dt);
     if (carrying) carryPose(ch);
     if (p.pos.y < GROUND - 3 && mode === 'play') die();
-    for (const c of coinsArr) if (!c.taken && c.o.position.distanceToSquared(tmpV.set(p.pos.x, p.pos.y + 0.8, p.pos.z)) < 1.1) {
-      c.taken = true; c.o.visible = false; runCoins++; save.coins++; $('coins').textContent = save.coins; if (window.GameAudio) GameAudio.sfx('coin');
+    const mr = 1.05 + (save.up.magnet || 0) * 0.9;
+    for (const c of coinsArr) if (!c.taken && c.o.position.distanceToSquared(tmpV.set(p.pos.x, p.pos.y + 0.8, p.pos.z)) < mr * mr) {
+      c.taken = true; c.o.visible = false; runCoins++; save.coins++; track('coins'); $('coins').textContent = save.coins; if (window.GameAudio) GameAudio.sfx('coin');
     }
     if (mode === 'play' && order && order.phase === 'pickup' && Math.hypot(p.pos.x - order.pickF.x, p.pos.z - order.pickF.z) < 1.5 && p.pos.y < WALK + 1) pickUpOrder();
     if (mode === 'play' && carrying && order && order.phase === 'deliver' && Math.hypot(p.pos.x - target.x, p.pos.z - target.z) < 1.4 && p.pos.y < WALK + 1) win();
@@ -918,7 +1029,7 @@
     const stars = Math.max(1, (o.late ? 1 : (o.drops === 0 && o.t < o.limit * 0.6 ? 3 : 2)) - o.lost);
     const tip = Math.round(([0, 4, 12, 25][stars] + save.level * 2 + ({ pizza: 6, fragile: 8, heavy: 7 }[o.type] || 0)) * (o.count - o.lost) / Math.max(1, o.count) * (o.count > 1 ? 1.6 : 1));
     stack.forEach((m) => scene.remove(m)); stack = [];
-    results.push({ type: o.type, stars, tip }); shiftTips += tip; save.coins += tip; save.stars = (save.stars || 0) + stars; persist();
+    results.push({ type: o.type, stars, tip }); shiftTips += tip; track('deliver'); if (stars === 3) track('stars3'); if (o.type === 'pizza') track('pizza'); addXP(10 + stars * 6); save.coins += tip; save.stars = (save.stars || 0) + stars; persist();
     $('coins').textContent = save.coins; $('order').classList.add('done');
     recipient.holding = true; recipient.ch.cur = null; play(recipient.ch, 'Cheer', 0.1);
     confetti(target, 60); if (window.GameAudio) GameAudio.sfx('win');
@@ -930,6 +1041,7 @@
     if (mode === 'over') return;
     mode = 'over'; laters = []; $('tip').classList.add('hidden'); $('parcel-alert').classList.add('hidden');
     window.YSDK.event(ok ? 'level_completed' : 'level_failed', save.level);
+    if (ok) { track('shift'); if (hearts >= 3) track('noharm'); addXP(30); }
     const total = results.reduce((a, r) => a + r.stars, 0);
     $('end-emoji').textContent = ok ? '🏆' : '💔'; $('end-title').textContent = ok ? L.shiftDone : L.shiftFail;
     $('end-text').innerHTML = '<div class="sum">' + results.map((r) => '<div class="sum-row"><span>' + (L.hz[r.type] ? L.hz[r.type][0] : '📦') + ' ' + L.tn[r.type] + '</span><span class="st">' + (r.fail ? '❌' : '★'.repeat(r.stars) + '<i>' + '★'.repeat(3 - r.stars) + '</i>') + '</span><span>+' + r.tip + '</span></div>').join('') +
@@ -938,8 +1050,8 @@
     clearInterval(win._iv);
     if (ok) {
       save.level++; persist();
-      bc.classList.remove('hidden'); bc.disabled = shiftTips <= 0; bc.lastElementChild.textContent = L.double;
-      bc.onclick = () => { clearInterval(win._iv); nb.textContent = L.nextShift; window.YSDK.showRewarded(() => { save.coins += shiftTips; persist(); $('coins').textContent = save.coins; bc.disabled = true; $('end-text').querySelector('.sum-total b').textContent = (shiftTips * 2) + ' ◆'; }); };
+      $('wheel').classList.add('hidden'); bc.classList.remove('hidden'); bc.disabled = shiftTips <= 0; bc.lastElementChild.textContent = L.wheel;
+      bc.onclick = () => { clearInterval(win._iv); nb.textContent = L.nextShift; window.YSDK.showRewarded(() => { bc.disabled = true; spinWheel(shiftTips, (m, tot) => { $('coins').textContent = save.coins; $('end-text').querySelector('.sum-total b').textContent = tot + ' ◆'; banner(L.wheelWin(m, tot - shiftTips)); }); }); };
       let n = 6; nb.textContent = L.nextShiftIn(n); nb.classList.remove('hidden'); rb.classList.add('hidden');
       win._iv = setInterval(() => { if (--n <= 0) { clearInterval(win._iv); nextLevel(); } else nb.textContent = L.nextShiftIn(n); }, 1000);
     } else {
@@ -947,8 +1059,10 @@
       bc.onclick = () => window.YSDK.showRewarded(() => { $('end').classList.add('hidden'); hearts = 1; renderHearts(); mode = 'play'; player.ch.root.visible = true; resetPlayerAt(safePos || startPos); if (orderIdx >= ORDERS) endShift(true); else newOrder(false); });
       nb.classList.add('hidden'); rb.classList.remove('hidden'); rb.textContent = L.retryShift;
     }
-    $('end').classList.remove('hidden');
+    if (!ok) $('wheel').classList.add('hidden');
+    $('end').classList.remove('hidden'); renderXP();
   }
+  function toMenu() { mode = 'menu'; laters = []; $('start').classList.remove('hidden'); $('menu-shift').textContent = L.shift + ' ' + save.level; renderXP(); renderMenuDots(); }
   function nextLevel() { $('end').classList.add('hidden'); window.YSDK.showFullscreen(startShift); }
   function showLost() {}
 
@@ -1056,6 +1170,7 @@
       buildCity(save.level); resetPlayerAt(startPos); player.yaw = Math.atan2(target.x - startPos.x, target.z - startPos.z);
       player.ch.root.position.copy(player.pos); player.ch.root.rotation.y = player.yaw; play(player.ch, 'Idle');
       camera.position.set(player.pos.x, 12, player.pos.z - 10); $('lvl').textContent = save.level; $('coins').textContent = save.coins;
+      applySkin(); ensureMissions(); renderXP(); renderMenuDots(); $('menu-row').classList.remove('hidden');
       mode = 'menu'; const bp = $('btn-play'); bp.disabled = false; bp.textContent = L.playBtn; $('menu-shift').textContent = L.shift + ' ' + save.level; $('menu-stars').textContent = save.stars ? L.bestStars(save.stars) : ''; $('load-bar').classList.add('hidden');
     };
     const fail = (e) => { console.error(e); $('btn-play').textContent = 'Error'; };
@@ -1069,6 +1184,9 @@
 
     $('btn-play').addEventListener('click', () => { if (!loaded) return; if (window.GameAudio) GameAudio.sfx('click'); startShift(); });
     $('btn-intro').addEventListener('click', closeIntro);
+    $('btn-shop').onclick = () => { renderShop(); openPanel('shop'); }; $('btn-daily').onclick = () => { renderDaily(); openPanel('dailyp'); }; $('btn-ms').onclick = () => { renderMissions(); openPanel('msp'); };
+    document.querySelectorAll('.panel-close').forEach((b) => b.onclick = closePanels); document.querySelectorAll('.tab').forEach((t) => t.onclick = () => renderShop(t.dataset.t));
+    $('btn-menu').onclick = () => { clearInterval(win._iv); $('end').classList.add('hidden'); toMenu(); };
     window.addEventListener('keydown', (e) => { if ((e.code === 'Enter' || e.code === 'Space') && mode === 'intro') closeIntro(); else if (e.code === 'Enter' && mode === 'menu' && loaded) startShift(); });
     $('btn-next').addEventListener('click', () => { clearInterval(win._iv); nextLevel(); });
     $('btn-retry').addEventListener('click', () => { $('end').classList.add('hidden'); window.YSDK.showFullscreen(startShift); });
@@ -1078,11 +1196,11 @@
     loop();
 
     window.__deliv = {
-      ready: () => loaded, start: startShift, extras: () => ({ scooters: scooters.length, skaters: skaters.length, cranes: cranes.length, puddles: puddles.length, tramps: tramps.length, riding: !!riding, stack: stack.length, phase: order && order.phase }),
+      ready: () => loaded, start: startShift, save: () => save, addCoins: (n) => { save.coins += n; persist(); renderXP(); }, xp: (n) => addXP(n), extras: () => ({ scooters: scooters.length, skaters: skaters.length, cranes: cranes.length, puddles: puddles.length, tramps: tramps.length, riding: !!riding, stack: stack.length, phase: order && order.phase }),
       toPickup: () => { if (order && order.pickF) { player.pos.set(order.pickF.x + order.pickF.fwd[0] * 2.5, WALK + 0.2, order.pickF.z + order.pickF.fwd[1] * 2.5); return order.pickF.fwd; } },
       toScooter: () => { const sc = scooters.find((q) => q.on); if (sc) player.pos.set(sc.x, WALK + 0.2, sc.z); }, toTramp: () => { const t = tramps[0]; if (t) { player.pos.set(t.x + t.fwd[0] * 0.01, WALK + 0.6, t.z); player.vel.set(0, -1, 0); } return t && t.top; },
       toCrane: () => { const c = cranes[0]; if (c) { c.load.getWorldPosition(tmpV); player.pos.set(c.piv.position.x - c.along.x * 4, WALK, c.piv.position.z - c.along.z * 4); camYaw = Math.atan2(c.along.x, c.along.z); return true; } },
-      toSkater: () => { const k = skaters[0]; if (k) { const r = k.ch.root.position; player.pos.set(r.x + (k.vertical ? 0 : k.dir * 5), WALK, r.z + (k.vertical ? k.dir * 5 : 0)); camYaw = k.vertical ? (k.dir > 0 ? Math.PI : 0) : (k.dir > 0 ? -Math.PI / 2 : Math.PI / 2); } }, order: () => order && { ...order, idx: orderIdx, hearts, results: results.length }, closeIntro, win: () => win(), fail: (r) => failOrder(r || 'crushed'), mode: () => mode,
+      toSkater: () => { const k = skaters[0]; if (k) { const r = k.ch.root.position; player.pos.set(r.x + (k.vertical ? 0 : k.dir * 5), WALK, r.z + (k.vertical ? k.dir * 5 : 0)); camYaw = k.vertical ? (k.dir > 0 ? Math.PI : 0) : (k.dir > 0 ? -Math.PI / 2 : Math.PI / 2); } }, order: () => order && { ...order, idx: orderIdx, hearts, results: results.length }, closeIntro, win: () => order && win(), fail: (r) => failOrder(r || 'crushed'), mode: () => mode,
       state: () => ({ mode, level: save.level, x: +player.pos.x.toFixed(2), y: +player.pos.y.toFixed(2), z: +player.pos.z.toFixed(2), carrying, parcel: parcel.state, coins: save.coins, stun: +stun.toFixed(2),
         target: [+target.x.toFixed(1), +target.z.toFixed(1)], cars: cars.length, holes: holes.length, light: lights.phase }),
       teleport: (x, y, z) => { player.pos.set(x, y, z); player.vel.set(0, 0, 0); }, move: (x, y) => { input.x = x; input.y = y; }, jump: () => { input.jump = 0.15; },

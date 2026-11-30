@@ -32,9 +32,15 @@
       <div class="card">
         <div class="logo"><div class="l1">PARCEL</div><div class="l2">PANIC</div></div>
         <p class="sub" data-i18n="intro">Deliver the parcel through total chaos!</p>
+        <div class="xp-box"><div class="xp-badge"><span class="xp-lvl">1</span></div><div class="xp-info"><div class="xp-top"><b class="xp-rank">Rookie</b><span class="coin-pill">◆ <b class="coin-total">0</b></span></div><div class="xp-bar"><div class="xp-fill"></div></div></div></div>
         <div class="menu-shift" id="menu-shift"></div>
         <div class="load-bar" id="load-bar"><div id="load-fill"></div></div>
         <button class="btn btn-main btn-big" id="btn-play" disabled data-i18n="loading">Loading…</button>
+        <div class="menu-row hidden" id="menu-row">
+          <button class="mbtn" id="btn-shop"><span data-i18n="shop">🛒 Shop</span></button>
+          <button class="mbtn" id="btn-daily"><span data-i18n="daily">🎁 Daily</span><i class="dot" id="dot-daily"></i></button>
+          <button class="mbtn" id="btn-ms"><span data-i18n="missions">📋 Tasks</span><i class="dot" id="dot-ms"></i></button>
+        </div>
         <div class="menu-stars" id="menu-stars"></div>
         <p class="ctrl" data-i18n="ctrl">Left side: move · Right button: jump · PC: WASD + Space</p>
       </div>
@@ -53,9 +59,39 @@
         <div class="big" id="end-emoji">🎉</div>
         <h2 id="end-title">Delivered!</h2>
         <p class="sub" id="end-text"></p>
+        <div class="wheel hidden" id="wheel"><div class="wheel-strip" id="wheel-strip"></div><div class="wheel-mark"></div></div>
+        <div class="xp-box small"><div class="xp-badge"><span class="xp-lvl">1</span></div><div class="xp-info"><div class="xp-top"><b class="xp-rank">Rookie</b><span class="coin-pill">◆ <b class="coin-total">0</b></span></div><div class="xp-bar"><div class="xp-fill"></div></div></div></div>
         <button class="btn btn-reward hidden" id="btn-continue"><span>▶</span> <span data-i18n="cont">Continue (watch ad)</span></button>
         <button class="btn btn-main" id="btn-next" data-i18n="next">Next level ▶</button>
         <button class="btn btn-ghost" id="btn-retry" data-i18n="retry">Retry</button>
+        <button class="btn btn-ghost small-btn" id="btn-menu" data-i18n="menuBtn">☰ Menu</button>
+      </div>
+    </div>
+
+    <div id="shop" class="screen panel hidden">
+      <div class="card wide">
+        <h2 data-i18n="shop">🛒 Shop</h2>
+        <div class="balance">◆ <span id="shop-coins">0</span></div>
+        <div class="tabs"><button class="tab on" data-t="skins" data-i18n="skins">Couriers</button><button class="tab" data-t="upgrades" data-i18n="upgrades">Upgrades</button></div>
+        <div id="shop-items"></div>
+        <button class="btn btn-main panel-close" data-i18n="close">Close</button>
+      </div>
+    </div>
+    <div id="dailyp" class="screen panel hidden">
+      <div class="card wide">
+        <h2 data-i18n="dailyTitle">Daily reward</h2>
+        <div class="daily-days" id="daily-days"></div>
+        <button class="btn btn-main" id="daily-claim"></button>
+        <button class="btn btn-reward" id="daily-x2"></button>
+        <p class="sub" id="daily-note"></p>
+        <button class="btn btn-ghost panel-close" data-i18n="close">Close</button>
+      </div>
+    </div>
+    <div id="msp" class="screen panel hidden">
+      <div class="card wide">
+        <h2 data-i18n="msTitle">Daily tasks</h2>
+        <div id="ms-list"></div>
+        <button class="btn btn-main panel-close" data-i18n="close">Close</button>
       </div>
     </div>
 
