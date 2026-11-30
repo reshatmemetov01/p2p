@@ -27,6 +27,36 @@
       double: 'Удвоить монеты (реклама)', winText: (c, t) => 'Монеты: +' + c + ' · Время: ' + t + ' с',
       ctrlPc: '⌨️ WASD / стрелки — бег · Пробел — прыжок · P — пауза', ctrlTouch: '👈 Слева — бег · Кнопка справа — прыжок', pickup: '📦 Подними посылку! Беги по красной стрелке', tip: 'Отнеси посылку в зелёный круг! Беги по жёлтой стрелке ➜', nextIn: (n) => 'Следующая доставка ▶ ' + n, eagleWarn: '🦅 Орёл! Уходи с тени!', eagleStole: '🦅 Орёл украл посылку!', dogBit: '🐕 Собака выбила посылку!', slip: '🍌 Ой! Банановая кожура!', splash: '💦 Окатило водой!', dogChase: '🐕 Беги! Запрыгни повыше!' },
   };
+  Object.assign(TEXTS.en, {
+    shift: 'Shift', playBtn: '▶ PLAY', bestStars: (n) => '⭐ ' + n + ' stars earned', newOrder: '📦 New order!',
+    tn: { normal: 'Parcel', pizza: 'Hot pizza', fragile: 'Fragile vase', heavy: 'Heavy crate' },
+    th: { normal: 'Bring it to the green circle', pizza: 'Hurry before it gets cold!', fragile: 'Careful! 2 drops and it breaks', heavy: 'Heavy! You run slower' },
+    late: '⏰ Late! No tip', cold: '🥶 The pizza got cold! No tip', broken: '💥 The vase broke!', failHeart: ' −1 ❤️',
+    shiftDone: 'Shift complete!', shiftFail: 'Shift failed!', tips: 'Tips earned', nextShiftIn: (n) => 'Next shift ▶ ' + n, nextShift: 'Next shift ▶',
+    retryShift: '↻ Retry shift', revive: '❤️ +1 life & continue (ad)', newHaz: 'NEW IN THIS SHIFT', gotIt: 'Got it! ▶',
+    hz: { holes: ['🕳️', 'Open manholes', "Don't step in — the parcel will be lost!"], bananas: ['🍌', 'Banana peels', 'Step on one and you slip — the parcel flies away!'],
+      dogs: ['🐕', 'Angry dogs', 'They chase couriers! Jump onto a dumpster to escape.'], jets: ['💦', 'Broken hydrants', 'Water jets knock you over. Time your run!'],
+      eagle: ['🦅', 'The Eagle', 'A shadow under you? RUN! It steals parcels.'], pizza: ['🍕', 'Hot pizza', 'Deliver fast before it gets cold!'],
+      fragile: ['🏺', 'Fragile vase', 'Drop it twice and it breaks!'], heavy: ['🏋️', 'Heavy crate', 'You run slower — choose a safe route!'] },
+    tutMovePc: '⌨️ Move with WASD or the arrow keys', tutMoveTouch: '👈 Drag on the left side of the screen to move',
+    tutGo: '➜ Follow the yellow arrow to the green circle', tutNice: '👍 Great! Deliver 5 orders to finish your shift', tutJump: '⤴️ Space / right button — jump',
+    ordersLbl: 'Orders',
+  });
+  Object.assign(TEXTS.ru, {
+    shift: 'Смена', playBtn: '▶ ИГРАТЬ', bestStars: (n) => '⭐ Собрано звёзд: ' + n, newOrder: '📦 Новый заказ!',
+    tn: { normal: 'Посылка', pizza: 'Горячая пицца', fragile: 'Хрупкая ваза', heavy: 'Тяжёлый ящик' },
+    th: { normal: 'Отнеси в зелёный круг', pizza: 'Быстрее, пока не остыла!', fragile: 'Осторожно! 2 падения — и она разобьётся', heavy: 'Тяжело! Бежишь медленнее' },
+    late: '⏰ Опоздал! Без чаевых', cold: '🥶 Пицца остыла! Без чаевых', broken: '💥 Ваза разбилась!', failHeart: ' −1 ❤️',
+    shiftDone: 'Смена закрыта!', shiftFail: 'Смена провалена!', tips: 'Чаевые', nextShiftIn: (n) => 'Следующая смена ▶ ' + n, nextShift: 'Следующая смена ▶',
+    retryShift: '↻ Начать смену заново', revive: '❤️ +1 жизнь и продолжить (реклама)', newHaz: 'НОВОЕ В ЭТОЙ СМЕНЕ', gotIt: 'Понятно! ▶',
+    hz: { holes: ['🕳️', 'Открытые люки', 'Не наступай — посылка пропадёт!'], bananas: ['🍌', 'Банановые кожуры', 'Наступишь — поскользнёшься, и посылка улетит!'],
+      dogs: ['🐕', 'Злые собаки', 'Гоняются за курьерами! Запрыгни на мусорный бак.'], jets: ['💦', 'Сломанные гидранты', 'Струя сбивает с ног. Выбирай момент!'],
+      eagle: ['🦅', 'Орёл', 'Под тобой тень? БЕГИ! Он ворует посылки.'], pizza: ['🍕', 'Горячая пицца', 'Доставь быстро, пока не остыла!'],
+      fragile: ['🏺', 'Хрупкая ваза', 'Уронишь дважды — разобьётся!'], heavy: ['🏋️', 'Тяжёлый ящик', 'Бежишь медленнее — выбирай безопасный путь!'] },
+    tutMovePc: '⌨️ Беги — WASD или стрелки', tutMoveTouch: '👈 Веди пальцем по левой части экрана',
+    tutGo: '➜ Беги по жёлтой стрелке к зелёному кругу', tutNice: '👍 Отлично! Доставь 5 заказов, чтобы закрыть смену', tutJump: '⤴️ Пробел / кнопка справа — прыжок',
+    ordersLbl: 'Заказы',
+  });
   const RU_LANGS = ['ru', 'be', 'uk', 'kk', 'uz', 'ky', 'tg', 'hy', 'az', 'tt'];
   let L = TEXTS.en;
   function detectLang() {
@@ -38,9 +68,16 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => { const v = L[el.getAttribute('data-i18n')]; if (typeof v === 'string') el.textContent = v; });
   }
 
-  let save = { level: 1, coins: 0 };
+  let save = { level: 1, coins: 0, stars: 0 };
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) save = Object.assign(save, s); } catch (e) {}
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
+
+  // ---- Смены ----
+  const ORDERS = 5;
+  const NEW_IN = { 2: ['holes', 'pizza'], 3: ['bananas', 'fragile'], 4: ['dogs', 'heavy'], 5: ['jets'], 6: ['eagle'] };
+  const has = (lv, k) => ({ holes: 2, bananas: 3, dogs: 4, jets: 5, eagle: 6, pizza: 2, fragile: 3, heavy: 4 }[k] <= lv);
+  let order = null, orderIdx = 0, hearts = 3, results = [], laters = [], cityFronts = [], recipient = null, tut = -1, tutT = 0, shiftTips = 0;
+  function later(t, fn) { laters.push({ t, fn }); }
 
   // ---- Масштаб и карта ----
   const S = 3.4, TILE = 2 * S, N = 15, WALK = 0.1 * S, LANE = 0.35 * S;
@@ -222,7 +259,8 @@
     }
     ring.position.set(target.x, WALK + 0.04, target.z); marker.position.set(target.x, WALK + 4.2, target.z);
     // люки
-    const nh = Math.min(2 + level, 12);
+    cityFronts = fronts;
+    const nh = has(level, 'holes') ? Math.min(1 + level, 12) : 0;
     for (let k = 0; k < nh; k++) {
       const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * 3), along = Math.floor(R() * N); if (isRoad(along)) continue;
       const lane = (R() < 0.5 ? -1 : 1) * LANE;
@@ -257,7 +295,7 @@
   const CAR_TYPES = ['car_sedan', 'car_hatchback', 'car_taxi', 'car_police', 'car_stationwagon'];
   function spawnCars(level, R) {
     const lines = []; for (let r = 3; r < N; r += 4) for (const ax of ['x', 'z']) for (const dir of [1, -1]) lines.push({ ax, r, dir });
-    const per = Math.min(1 + Math.floor(level / 3), 3);
+    const per = level <= 1 ? 1 : Math.min(1 + Math.floor(level / 3), 3);
     const len = N * TILE + 10;
     for (const ln of lines) for (let k = 0; k < per; k++) {
       const type = CAR_TYPES[Math.floor(R() * CAR_TYPES.length)], obj = K[type].clone(); obj.scale.setScalar(S);
@@ -305,7 +343,7 @@
   function spawnChaos(level, R, fronts) {
     const pick = (n, minD) => { const out = []; for (let k = 0; k < 60 && out.length < n; k++) { const f = fronts[Math.floor(R() * fronts.length)]; if (far(f.x, f.z, minD) && out.indexOf(f) < 0) out.push(f); } return out; };
     // собаки — сидят у дверей
-    pick(Math.min(1 + Math.floor(level / 3), 4), 12).forEach((f) => {
+    pick(has(level, 'dogs') ? Math.min(1 + Math.floor((level - 3) / 2), 4) : 0, 12).forEach((f) => {
       const obj = T.SkeletonUtils.clone(dogTmpl); obj.scale.setScalar(1.5 / 690);
       obj.traverse((m) => { if (m.isMesh) { m.material = dogMat; m.castShadow = true; m.frustumCulled = false; } }); scene.add(obj);
       const mixer = new T.AnimationMixer(obj), act = {}; dogClips.forEach((c) => { act[/Walk/.test(c.name) ? 'walk' : 'idle'] = mixer.clipAction(c); }); act.idle.play();
@@ -313,7 +351,7 @@
       dogs.push({ obj, mixer, act, cur: 'idle', body, home: body.pos.clone(), side: [-f.fwd[1], f.fwd[0]], state: 'home', t: 0, cd: 0, yaw: Math.atan2(f.fwd[0], f.fwd[1]) });
     });
     // банановые кожуры — на тротуарах и дорогах
-    const nb = Math.min(6 + level, 16);
+    const nb = has(level, 'bananas') ? Math.min(3 + level, 16) : 0;
     for (let k = 0; k < nb * 3 && bananas.length < nb; k++) {
       const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * 3), along = (R() - 0.5) * (N - 2) * TILE;
       const off = (R() < 0.5 ? -1 : 1) * (R() < 0.5 ? LANE * 0.6 : TILE / 2 + 0.9);
@@ -325,7 +363,7 @@
       g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); scene.add(g); levelObjs.push(g); bananas.push({ g, on: true, vertical });
     }
     // сломанные гидранты — бьют струёй в сторону дороги
-    pick(Math.min(2 + Math.floor(level / 2), 7), 9).forEach((f, k) => {
+    pick(has(level, 'jets') ? Math.min(Math.floor(level / 2), 7) : 0, 9).forEach((f, k) => {
       const x = f.x + f.fwd[0] * 1.9 - f.fwd[1] * 1.2, z = f.z + f.fwd[1] * 1.9 + f.fwd[0] * 1.2;
       const h = K.firehydrant.clone(); h.scale.setScalar(S * 1.5); h.position.set(x, WALK, z); h.traverse((m) => { if (m.isMesh) m.castShadow = true; }); scene.add(h); levelObjs.push(h);
       solidBox(x - 0.22, WALK, z - 0.22, x + 0.22, WALK + 0.5, z + 0.22);
@@ -382,7 +420,7 @@
       bn.on = false; bn.g.visible = false;
       const hs = Math.hypot(player.vel.x, player.vel.z); const dir = hs > 0.5 ? new T.Vector3(player.vel.x / hs, 0, player.vel.z / hs) : new T.Vector3(Math.sin(player.yaw), 0, Math.cos(player.yaw));
       stun = 1.1; camShake = 0.25; player.vel.set(dir.x * 10, 5, dir.z * 10); play(player.ch, 'Hit_A', 0.05);
-      if (carrying) { carrying = false; parcel.state = 'free'; parcel.pickCd = 0.6; parcel.vel.set(dir.x * 8, 7, dir.z * 8); parcel.spin.set(6, 3, 5); }
+      if (carrying) { carrying = false; parcel.state = 'free'; parcel.pickCd = 0.6; parcel.vel.set(dir.x * 8, 7, dir.z * 8); parcel.spin.set(6, 3, 5); onDrop(); }
       showAlert(L.slip); if (window.GameAudio && GameAudio.ctx) GameAudio.slide && GameAudio.slide(900, 200, GameAudio.ctx.currentTime, 0.35, 'sine', 0.4);
       break;
     }
@@ -400,7 +438,7 @@
   function updateEagle(dt, tt) {
     const e = eagle; if (!e) return;
     e.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * Math.sin(tt * (e.state === 'dive' ? 6 : 13)) * 0.65; });
-    if (e.state === 'off') { if (mode === 'play' && carrying && stun <= 0) { e.timer -= dt; if (e.timer <= 0) { e.state = 'shadow'; e.t = 2.2; e.shadow.visible = true; e.shadow.material.color.setHex(0x000000); showAlert(L.eagleWarn, 2.2); } } return; }
+    if (e.state === 'off') { if (mode === 'play' && carrying && stun <= 0 && has(save.level, 'eagle')) { e.timer -= dt; if (e.timer <= 0) { e.state = 'shadow'; e.t = 2.2; e.shadow.visible = true; e.shadow.material.color.setHex(0x000000); showAlert(L.eagleWarn, 2.2); } } return; }
     const p = player.pos;
     if (e.state === 'shadow') { e.t -= dt; e.shadow.position.set(p.x, p.y + 0.05, p.z); const k = 1.6 - e.t * 0.25; e.shadow.scale.setScalar(k);
       if (e.t <= 0) { e.state = 'lock'; e.t = 0.8; e.lock.copy(e.shadow.position); e.g.visible = true; e.from.set(p.x - 14, p.y + 16, p.z - 10); e.g.position.copy(e.from); } }
@@ -473,6 +511,20 @@
   const CARRY = { f: 0.33, y: 0.5, ul: [-1.25, 0, 0.35], ll: [-0.35, 0, 0], ur: [-1.25, 0, -0.35], lr: [-0.35, 0, 0] };
   function carryPose(ch) { const b = ch.bones, set = (bone, r) => { if (bone) bone.rotation.set(r[0], r[1], r[2]); }; set(b.upperarml, CARRY.ul); set(b.lowerarml, CARRY.ll); set(b.upperarmr, CARRY.ur); set(b.lowerarmr, CARRY.lr); }
 
+  const parcelTex = {};
+  function parcelLook(type) {
+    if (!parcelTex[type]) parcelTex[type] = texCanvas(128, 128, (x, w, h) => {
+      if (type === 'pizza') { x.fillStyle = '#f4ead8'; x.fillRect(0, 0, w, h); x.fillStyle = '#d6332e'; x.beginPath(); x.arc(64, 60, 34, 0, 7); x.fill(); x.fillStyle = '#ffd23f'; x.beginPath(); x.arc(64, 60, 26, 0, 7); x.fill();
+        x.fillStyle = '#c0392b'; [[54, 50], [74, 52], [62, 70], [78, 68], [50, 66]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 5, 0, 7); x.fill(); }); x.fillStyle = '#b03030'; x.font = 'bold 18px Arial'; x.textAlign = 'center'; x.fillText('PIZZA', 64, 118); }
+      else if (type === 'fragile') { x.fillStyle = '#e8f4ff'; x.fillRect(0, 0, w, h); x.strokeStyle = '#3a7bd5'; x.lineWidth = 8; x.strokeRect(4, 4, w - 8, h - 8); x.fillStyle = '#e5304d'; x.font = 'bold 20px Arial'; x.textAlign = 'center'; x.fillText('FRAGILE', 64, 40);
+        x.fillStyle = '#3a7bd5'; x.beginPath(); x.moveTo(48, 54); x.lineTo(80, 54); x.lineTo(72, 80); x.lineTo(56, 80); x.fill(); x.fillRect(62, 80, 4, 20); x.fillRect(52, 100, 24, 5); }
+      else if (type === 'heavy') { x.fillStyle = '#6b7280'; x.fillRect(0, 0, w, h); x.strokeStyle = '#374151'; x.lineWidth = 10; x.strokeRect(5, 5, w - 10, h - 10); x.beginPath(); x.moveTo(10, 10); x.lineTo(118, 118); x.moveTo(118, 10); x.lineTo(10, 118); x.stroke();
+        x.fillStyle = '#ffd23f'; x.font = 'bold 26px Arial'; x.textAlign = 'center'; x.fillText('100kg', 64, 74); }
+      else { x.fillStyle = '#c98d4f'; x.fillRect(0, 0, w, h); x.fillStyle = '#b77a3e'; for (let i = 0; i < 9; i++) x.fillRect(0, i * 15 + 3, w, 2); x.fillStyle = '#e8c58c'; x.fillRect(w / 2 - 11, 0, 22, h); x.strokeStyle = '#7a4a1e'; x.lineWidth = 6; x.strokeRect(3, 3, w - 6, h - 6); x.fillStyle = '#d23b3b'; x.font = 'bold 26px Arial'; x.textAlign = 'center'; x.fillText('▲▲', w / 2, h - 18); }
+    });
+    parcel.mesh.material.map = parcelTex[type]; parcel.mesh.material.needsUpdate = true;
+    parcel.mesh.scale.set(type === 'heavy' ? 1.3 : 1, type === 'pizza' ? 0.35 : type === 'heavy' ? 1.3 : 1, type === 'heavy' ? 1.3 : 1);
+  }
   function makeParcel() {
     const tex = texCanvas(128, 128, (x, w, h) => {
       x.fillStyle = '#c98d4f'; x.fillRect(0, 0, w, h); x.fillStyle = '#b77a3e'; for (let i = 0; i < 9; i++) x.fillRect(0, i * 15 + 3, w, 2);
@@ -488,16 +540,77 @@
   let stun = 0, carrying = true, deadT = 0, alertT = 0, camShake = 0, safePos = null;
 
   function resetPlayerAt(p) { player.pos.copy(p); player.vel.set(0, 0, 0); stun = 0; if (parcel.state !== 'free') { parcel.state = 'carried'; carrying = true; parcel.mesh.visible = true; } }
-  function startLevel() {
+  function startLevel() { startShift(); }
+  function startShift() {
+    laters = []; results = []; orderIdx = 0; hearts = 3; shiftTips = 0; order = null;
     buildCity(save.level);
-    parcel.state = 'carried'; carrying = true; parcel.mesh.visible = true; parcel.mesh.scale.set(1, 1, 1);
-    resetPlayerAt(startPos); player.yaw = Math.atan2(target.x - startPos.x, target.z - startPos.z);
+    eagle.enabled = has(save.level, 'eagle');
+    parcel.state = 'carried'; carrying = true; parcel.mesh.visible = true;
+    resetPlayerAt(startPos); player.ch.root.visible = true; player.yaw = 0;
     safePos = startPos.clone(); levelTime = 0; runCoins = 0; mode = 'play';
     $('lvl').textContent = save.level; $('coins').textContent = save.coins; $('parcel-alert').classList.add('hidden');
     ['start', 'end', 'pause'].forEach((id) => $(id).classList.add('hidden'));
     camera.position.set(player.pos.x, 12, player.pos.z - 10);
+    placeRecipient(null); renderHearts();
+    newOrder(true);
     window.YSDK.event('level_started', save.level);
-    if (save.level <= 2) { const t = $('tip'); const pc = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; t.innerHTML = L.tip + '<br><small>' + (pc ? L.ctrlPc : L.ctrlTouch) + '</small>'; t.classList.remove('hidden'); clearTimeout(startLevel._t); startLevel._t = setTimeout(() => t.classList.add('hidden'), 7000); }
+    tut = save.level === 1 ? 0 : -1; tutT = 0;
+    if (tut === 0) { const pc = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; showTip(pc ? L.tutMovePc : L.tutMoveTouch, 0); }
+    else $('tip').classList.add('hidden');
+    if (NEW_IN[save.level]) showIntro(NEW_IN[save.level]);
+  }
+  function showTip(text, sec) { const t = $('tip'); t.innerHTML = text; t.classList.remove('hidden'); clearTimeout(showTip._t); if (sec) showTip._t = setTimeout(() => t.classList.add('hidden'), sec * 1000); }
+  function showIntro(keys) {
+    mode = 'intro';
+    $('intro-items').innerHTML = keys.map((k) => { const h = L.hz[k]; return '<div class="intro-item"><div class="ii-ico">' + h[0] + '</div><div><b>' + h[1] + '</b><br><span>' + h[2] + '</span></div></div>'; }).join('');
+    $('intro').classList.remove('hidden');
+  }
+  function closeIntro() { if (mode !== 'intro') return; $('intro').classList.add('hidden'); mode = 'play'; if (window.GameAudio) GameAudio.sfx('click'); }
+  function pickType(first) {
+    const lv = save.level, pool = ['normal'];
+    ['pizza', 'fragile', 'heavy'].forEach((k) => { if (has(lv, k)) pool.push(k); });
+    if (first && NEW_IN[lv]) { const nt = NEW_IN[lv].find((k) => ['pizza', 'fragile', 'heavy'].indexOf(k) >= 0); if (nt) return nt; }
+    if (pool.length > 1 && Math.random() < 0.7) return pool[1 + Math.floor(Math.random() * (pool.length - 1))];
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function newOrder(first) {
+    orderIdx++;
+    const type = pickType(first);
+    const p = player.pos, want = Math.min(10 + save.level * 3 + orderIdx * 2.5, 46) + (save.level === 1 && orderIdx === 1 ? -4 : 0);
+    let best = null, bd = 1e9;
+    for (const f of cityFronts) { const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 9) continue; const sc = Math.abs(d - want) + Math.random() * 6; if (sc < bd) { bd = sc; best = f; } }
+    target.set(best.x, WALK, best.z); targetFwd = best.fwd;
+    ring.position.set(target.x, WALK + 0.04, target.z); marker.position.set(target.x, WALK + 4.2, target.z);
+    const path = Math.abs(target.x - p.x) + Math.abs(target.z - p.z);
+    let limit = path / 3.6 + 9; if (type === 'pizza') limit *= 0.8; if (type === 'heavy') limit *= 1.35;
+    order = { type, limit: Math.round(limit), t: 0, drops: 0, late: false };
+    parcelLook(type); parcel.state = 'carried'; carrying = true; parcel.mesh.visible = true;
+    placeRecipient(best);
+    $('o-ico').textContent = L.hz[type] ? L.hz[type][0] : '📦'; $('o-name').textContent = L.tn[type]; $('ord').textContent = orderIdx + '/' + ORDERS;
+    $('order').classList.remove('done', 'late');
+    if (!first) { banner(L.newOrder, L.tn[type] + ' — ' + L.th[type]); if (window.GameAudio) GameAudio.sfx('power'); }
+    else if (type !== 'normal') showAlert(L.th[type], 3);
+  }
+  function placeRecipient(f) {
+    if (!recipient) {
+      const ch = makeCourier(); ch.root.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); } }); recipient = { ch, holding: false };
+    }
+    const r = recipient; r.holding = false; r.ch.root.visible = !!f;
+    if (!f) return;
+    const tint = [0xffd0d0, 0xd0e4ff, 0xd8ffd0, 0xfff0c0, 0xf0d0ff][orderIdx % 5];
+    r.ch.root.traverse((m) => { if (m.isMesh) m.material.color.setHex(tint); });
+    r.ch.root.position.set(f.x - f.fwd[0] * 0.55, WALK, f.z - f.fwd[1] * 0.55); r.ch.root.rotation.y = Math.atan2(f.fwd[0], f.fwd[1]);
+    r.ch.cur = null; play(r.ch, 'Idle', 0);
+  }
+  function renderHearts() { let h = ''; for (let i = 0; i < 3; i++) h += '<span class="' + (i < hearts ? '' : 'lost') + '">❤️</span>'; $('hearts').innerHTML = h; }
+  function banner(text, sub) {
+    const b = $('banner'); b.innerHTML = text + (sub ? '<small>' + sub + '</small>' : ''); b.classList.remove('hidden');
+    b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; clearTimeout(banner._t); banner._t = setTimeout(() => b.classList.add('hidden'), 2200);
+  }
+  function onDrop() {
+    if (!order || order.type !== 'fragile') return false;
+    order.drops++; if (order.drops >= 2) { later(0.5, () => { if (parcel.state === 'free') { parcel.state = 'lost'; parcel.mesh.visible = false; splash(parcel.mesh.position, 0x9fd0ff); failOrder('broken'); } }); return true; }
+    return false;
   }
   function hitPlayer(dir, power) {
     if (stun > 0 || mode !== 'play') return;
@@ -508,7 +621,7 @@
       carrying = false; parcel.state = 'free'; parcel.pickCd = 0.7;
       parcel.vel.set(dir.x * pw * 0.7 + (Math.random() - 0.5) * 2, 9, dir.z * pw * 0.7 + (Math.random() - 0.5) * 2);
       parcel.spin.set(Math.random() * 10 - 5, Math.random() * 10 - 5, Math.random() * 10 - 5);
-      showAlert(L.dropped);
+      if (!onDrop()) showAlert(L.dropped);
     }
     if (window.GameAudio) GameAudio.sfx('fail');
   }
@@ -521,7 +634,14 @@
     if (mode === 'play' || mode === 'win') updatePlayer(dt);
     if (parcel.state === 'free' || parcel.state === 'carried' || parcel.state === 'eagle') updateParcel(dt);
     if (mode === 'play' || mode === 'dead') { updateDogs(dt); updateEagle(dt, t); slipCheck(); } updateJets(dt, t);
-    if (mode === 'play') { levelTime += dt; checkCars(); }
+    if (mode === 'play') { levelTime += dt; checkCars();
+      if (order) { order.t += dt; if (!order.late && order.t > order.limit) { order.late = true; $('order').classList.add('late'); showAlert(order.type === 'pizza' ? L.cold : L.late, 2.5); if (window.GameAudio) GameAudio.sfx('fail'); } }
+      if (tut === 0 && Math.hypot(player.pos.x - startPos.x, player.pos.z - startPos.z) > 3) { tut = 1; showTip(L.tutGo, 0); }
+      else if (tut === 1 && (tutT += dt) > 7) { tut = 2; showTip(L.tutJump, 5); }
+    }
+    for (let i = laters.length - 1; i >= 0; i--) { const l = laters[i]; l.t -= dt; if (l.t <= 0) { laters.splice(i, 1); l.fn(); } }
+    if (recipient && recipient.ch.root.visible) { recipient.ch.mixer.update(dt); if (recipient.holding) { carryPose(recipient.ch); const r = recipient.ch.root; parcel.mesh.position.set(r.position.x + Math.sin(r.rotation.y) * 0.33, WALK + CARRY.y, r.position.z + Math.cos(r.rotation.y) * 0.33); parcel.mesh.rotation.set(0, r.rotation.y, 0); } }
+    if (order) { const left = Math.max(0, order.limit - order.t); $('o-fill').style.width = (order.late ? 0 : left / order.limit * 100) + '%'; $('o-time').textContent = order.late ? '0:00' : Math.floor(left / 60) + ':' + String(Math.floor(left % 60)).padStart(2, '0'); }
     if (mode === 'dead') { deadT -= dt; if (deadT <= 0) { mode = 'play'; resetPlayerAt(safePos); player.ch.root.visible = true; } }
     updateFx(dt); updateCamera(dt); updateFade();
     if (alertT > 0) { alertT -= dt; if (alertT <= 0) $('parcel-alert').classList.add('hidden'); }
@@ -543,11 +663,12 @@
     if (mode === 'win') { ix = 0; iy = 0; }
     const ctrl = stun > 0 ? 0.12 : 1;
     const a = 1 - Math.exp(-(p.grounded ? 14 : 6) * dt * ctrl);
-    p.vel.x += (-ix * SPEED - p.vel.x) * a; p.vel.z += (iy * SPEED - p.vel.z) * a;
+    const heavy = carrying && order && order.type === 'heavy', spd = SPEED * (heavy ? 0.7 : 1);
+    p.vel.x += (-ix * spd - p.vel.x) * a; p.vel.z += (iy * spd - p.vel.z) * a;
     p.vel.y -= G * dt;
     p.coyote = p.grounded ? 0.12 : Math.max(0, (p.coyote || 0) - dt);
     if (input.jump > 0) input.jump -= dt;
-    if (input.jump > 0 && p.coyote > 0 && stun <= 0 && mode === 'play') { p.vel.y = JUMP_V; p.coyote = 0; input.jump = 0; play(p.ch, 'Jump_Start', 0.05); p.jumpT = 0.25; if (window.GameAudio) GameAudio.sfx('move'); }
+    if (input.jump > 0 && p.coyote > 0 && stun <= 0 && mode === 'play') { p.vel.y = JUMP_V * (carrying && order && order.type === 'heavy' ? 0.85 : 1); p.coyote = 0; input.jump = 0; play(p.ch, 'Jump_Start', 0.05); p.jumpT = 0.25; if (window.GameAudio) GameAudio.sfx('move'); }
     const wasAir = !p.grounded;
     moveBody(p, dt);
     if (p.grounded && wasAir && p.landedV > 6) p.landT = 0.18;
@@ -568,7 +689,7 @@
     for (const c of coinsArr) if (!c.taken && c.o.position.distanceToSquared(tmpV.set(p.pos.x, p.pos.y + 0.8, p.pos.z)) < 1.1) {
       c.taken = true; c.o.visible = false; runCoins++; save.coins++; $('coins').textContent = save.coins; if (window.GameAudio) GameAudio.sfx('coin');
     }
-    if (mode === 'play' && carrying && Math.hypot(p.pos.x - target.x, p.pos.z - target.z) < 1.4 && p.pos.y < WALK + 1) win();
+    if (mode === 'play' && carrying && order && Math.hypot(p.pos.x - target.x, p.pos.z - target.z) < 1.4 && p.pos.y < WALK + 1) win();
   }
 
   function updateParcel(dt) {
@@ -607,37 +728,60 @@
       if (parcel.state === 'free' && parcel.grounded) { const qb = bodyBox(parcel, new T.Box3()); if (tmpBox.intersectsBox(qb)) { parcel.state = 'crushed'; parcel.mesh.scale.set(1.4, 0.15, 1.4); parcel.mesh.position.y = GROUND + 0.04; parcel.mesh.rotation.set(0, parcel.mesh.rotation.y, 0); lose('crushed'); } }
     }
   }
-  function lose(reason) {
-    if (mode !== 'play' && mode !== 'dead') return;
-    lostReason = reason; mode = 'lost'; camShake = 0.3; window.YSDK.event('level_failed', save.level);
-    if (reason === 'fell') splash(parcel.pos, 0x333333); else splash(parcel.mesh.position, 0xc98d4f);
+  function lose(reason) { failOrder(reason); }
+  function failOrder(reason) {
+    if (!order) return;
+    const o = order; order = null; hearts--; renderHearts(); camShake = 0.35;
+    results.push({ type: o.type, stars: 0, tip: 0, fail: true });
+    if (reason === 'fell') splash(parcel.pos, 0x333333); else if (reason === 'crushed') splash(parcel.mesh.position, 0xc98d4f);
+    const txt = reason === 'crushed' ? L.crushed : reason === 'broken' ? L.broken : L.fell;
+    showAlert(txt + L.failHeart, 2.4); if (window.GameAudio) GameAudio.sfx('fail');
+    $('order').classList.add('late');
+    if (hearts <= 0) { later(1.4, () => endShift(false)); return; }
+    later(1.6, () => { parcel.mesh.scale.set(1, 1, 1); if (mode === 'play' || mode === 'dead') { if (orderIdx >= ORDERS) endShift(true); else newOrder(false); } });
+  }
+  function die() {
+    mode = 'dead'; deadT = 1.0; player.ch.root.visible = false;
+    if (carrying) { carrying = false; parcel.state = 'lost'; parcel.mesh.visible = false; failOrder('fell'); }
     if (window.GameAudio) GameAudio.sfx('fail');
-    setTimeout(showLost, 1100);
   }
-  function die() { mode = 'dead'; deadT = 1.0; player.ch.root.visible = false; if (carrying) parcel.mesh.visible = false; if (window.GameAudio) GameAudio.sfx('fail'); }
   function win() {
-    mode = 'win'; carrying = false; parcel.state = 'placed'; window.YSDK.event('level_completed', save.level); $('tip').classList.add('hidden');
-    parcel.mesh.position.set(target.x, WALK + BOX.h / 2, target.z); parcel.mesh.rotation.set(0, 0, 0);
-    confetti(parcel.mesh.position, 70); if (window.GameAudio) GameAudio.sfx('win');
-    const timeBonus = Math.max(0, 30 - Math.floor(levelTime / 2));
-    const reward = 15 + save.level * 2 + timeBonus; save.coins += reward; runCoins += reward; save.level++; persist(); $('coins').textContent = save.coins;
-    setTimeout(() => {
-      $('end-emoji').textContent = '📦🎉'; $('end-title').textContent = L.delivered; $('end-text').textContent = L.winText(runCoins, levelTime.toFixed(1));
-      const bc = $('btn-continue'); bc.classList.remove('hidden'); bc.lastElementChild.textContent = L.double; bc.disabled = false;
-      const nb = $('btn-next'); let n = 4; nb.textContent = L.nextIn(n); $('btn-retry').classList.add('hidden');
-      clearInterval(win._iv); win._iv = setInterval(() => { if (--n <= 0) { clearInterval(win._iv); nextLevel(); } else nb.textContent = L.nextIn(n); }, 1000);
-      bc.onclick = () => { clearInterval(win._iv); nb.textContent = L.next; window.YSDK.showRewarded(() => { save.coins += runCoins; persist(); $('coins').textContent = save.coins; bc.disabled = true; $('end-text').textContent = L.winText(runCoins * 2, levelTime.toFixed(1)); }); };
-      nb.classList.remove('hidden'); $('end').classList.remove('hidden');
-    }, 1500);
+    const o = order; order = null; carrying = false; parcel.state = 'placed';
+    const stars = o.late ? 1 : (o.drops === 0 && o.t < o.limit * 0.6 ? 3 : 2);
+    const tip = [0, 4, 12, 25][stars] + save.level * 2 + ({ pizza: 6, fragile: 8, heavy: 7 }[o.type] || 0);
+    results.push({ type: o.type, stars, tip }); shiftTips += tip; save.coins += tip; save.stars = (save.stars || 0) + stars; persist();
+    $('coins').textContent = save.coins; $('order').classList.add('done');
+    recipient.holding = true; recipient.ch.cur = null; play(recipient.ch, 'Cheer', 0.1);
+    confetti(target, 60); if (window.GameAudio) GameAudio.sfx('win');
+    banner('★'.repeat(stars) + '<span style="opacity:.3">' + '★'.repeat(3 - stars) + '</span>', '+' + tip + ' ◆');
+    if (tut >= 0) { tut = 3; showTip(L.tutNice, 4); }
+    later(1.8, () => { if (mode !== 'play') return; if (orderIdx >= ORDERS) endShift(true); else newOrder(false); });
   }
-  function nextLevel() { if (!$('end').classList.contains('hidden') || mode === 'win') { $('end').classList.add('hidden'); window.YSDK.showFullscreen(startLevel); } }
-  function showLost() {
-    $('end-emoji').textContent = lostReason === 'crushed' ? '📦🚗' : '📦🕳️';
-    $('end-title').textContent = lostReason === 'crushed' ? L.crushed : L.fell; $('end-text').textContent = lostReason === 'crushed' ? L.crushedText : L.fellText;
-    const bc = $('btn-continue'); bc.classList.remove('hidden'); bc.disabled = false; bc.lastElementChild.textContent = L.cont;
-    bc.onclick = () => window.YSDK.showRewarded(() => { $('end').classList.add('hidden'); parcel.mesh.scale.set(1, 1, 1); parcel.state = 'carried'; carrying = true; parcel.mesh.visible = true; mode = 'play'; resetPlayerAt(safePos || startPos); player.ch.root.visible = true; });
-    $('btn-next').classList.add('hidden'); $('btn-retry').classList.remove('hidden'); $('end').classList.remove('hidden');
+  function endShift(ok) {
+    if (mode === 'over') return;
+    mode = 'over'; laters = []; $('tip').classList.add('hidden'); $('parcel-alert').classList.add('hidden');
+    window.YSDK.event(ok ? 'level_completed' : 'level_failed', save.level);
+    const total = results.reduce((a, r) => a + r.stars, 0);
+    $('end-emoji').textContent = ok ? '🏆' : '💔'; $('end-title').textContent = ok ? L.shiftDone : L.shiftFail;
+    $('end-text').innerHTML = '<div class="sum">' + results.map((r) => '<div class="sum-row"><span>' + (L.hz[r.type] ? L.hz[r.type][0] : '📦') + ' ' + L.tn[r.type] + '</span><span class="st">' + (r.fail ? '❌' : '★'.repeat(r.stars) + '<i>' + '★'.repeat(3 - r.stars) + '</i>') + '</span><span>+' + r.tip + '</span></div>').join('') +
+      '</div><div class="sum-total">' + L.tips + ': <b>' + shiftTips + ' ◆</b> · ⭐ ' + total + '/' + (ORDERS * 3) + '</div>';
+    const bc = $('btn-continue'), nb = $('btn-next'), rb = $('btn-retry');
+    clearInterval(win._iv);
+    if (ok) {
+      save.level++; persist();
+      bc.classList.remove('hidden'); bc.disabled = shiftTips <= 0; bc.lastElementChild.textContent = L.double;
+      bc.onclick = () => { clearInterval(win._iv); nb.textContent = L.nextShift; window.YSDK.showRewarded(() => { save.coins += shiftTips; persist(); $('coins').textContent = save.coins; bc.disabled = true; $('end-text').querySelector('.sum-total b').textContent = (shiftTips * 2) + ' ◆'; }); };
+      let n = 6; nb.textContent = L.nextShiftIn(n); nb.classList.remove('hidden'); rb.classList.add('hidden');
+      win._iv = setInterval(() => { if (--n <= 0) { clearInterval(win._iv); nextLevel(); } else nb.textContent = L.nextShiftIn(n); }, 1000);
+    } else {
+      bc.classList.remove('hidden'); bc.disabled = false; bc.lastElementChild.textContent = L.revive;
+      bc.onclick = () => window.YSDK.showRewarded(() => { $('end').classList.add('hidden'); hearts = 1; renderHearts(); mode = 'play'; player.ch.root.visible = true; resetPlayerAt(safePos || startPos); if (orderIdx >= ORDERS) endShift(true); else newOrder(false); });
+      nb.classList.add('hidden'); rb.classList.remove('hidden'); rb.textContent = L.retryShift;
+    }
+    $('end').classList.remove('hidden');
   }
+  function nextLevel() { $('end').classList.add('hidden'); window.YSDK.showFullscreen(startShift); }
+  function showLost() {}
 
   // ---- Эффекты ----
   function splash(pos, color) {
@@ -706,6 +850,7 @@
     if (!loaded) return;
     const rot = !$('rotate').classList.contains('hidden');
     if (mode === 'menu') { updateLights(dt); updateCars(dt); if (player) { player.ch.mixer.update(dt); carryPose(player.ch); updateParcel(0); } updateCamera(dt); updateFade(); }
+    else if (mode === 'intro') { updateCamera(dt); }
     else if (mode !== 'pause' && !rot) { const n = window.__ts || 1; for (let k = 0; k < n; k++) update(dt); }
     renderer.render(scene, camera);
   }
@@ -717,7 +862,7 @@
     const done = () => {
       if (--left) return;
       cityMat = new T.MeshStandardMaterial({ map: K.__map, roughness: 0.65, metalness: 0 });
-      fadeMat = new T.MeshStandardMaterial({ map: K.__map, roughness: 0.65, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false });
+      fadeMat = new T.MeshStandardMaterial({ map: K.__map, roughness: 0.65, metalness: 0, transparent: true, opacity: 0.12, depthWrite: false });
       // машины и мелочи используют тот же материал
       Object.keys(K).forEach((k) => { if (K[k] && K[k].traverse) K[k].traverse((m) => { if (m.isMesh) m.material = cityMat; }); });
       { let my = 0; K.road_straight.traverse((m) => { if (!m.isMesh) return; const pa = m.geometry.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i); if (Math.abs(x) < 0.3 && Math.abs(z) < 0.3) my = Math.max(my, y); } }); GROUND = my * S + 0.005; }
@@ -727,7 +872,7 @@
       buildCity(save.level); resetPlayerAt(startPos); player.yaw = Math.atan2(target.x - startPos.x, target.z - startPos.z);
       player.ch.root.position.copy(player.pos); player.ch.root.rotation.y = player.yaw; play(player.ch, 'Idle');
       camera.position.set(player.pos.x, 12, player.pos.z - 10); $('lvl').textContent = save.level; $('coins').textContent = save.coins;
-      startLevel();
+      mode = 'menu'; const bp = $('btn-play'); bp.disabled = false; bp.textContent = L.playBtn; $('menu-shift').textContent = L.shift + ' ' + save.level; $('menu-stars').textContent = save.stars ? L.bestStars(save.stars) : ''; $('load-bar').classList.add('hidden');
     };
     const fail = (e) => { console.error(e); $('btn-play').textContent = 'Error'; };
     const b64 = (s) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
@@ -738,16 +883,18 @@
     if (window.DOG_GLB_B64) loader.parse(b64(window.DOG_GLB_B64), '', dogDone, fail); else loader.load('assets/dog.glb', dogDone, onProg('d'), fail);
     if (window.COURIER_GLB_B64) loader.parse(b64(window.COURIER_GLB_B64), '', courierDone, fail); else loader.load('assets/courier.glb', courierDone, onProg('k'), fail);
 
-    $('btn-play').addEventListener('click', () => { if (window.GameAudio) GameAudio.sfx('click'); startLevel(); });
+    $('btn-play').addEventListener('click', () => { if (!loaded) return; if (window.GameAudio) GameAudio.sfx('click'); startShift(); });
+    $('btn-intro').addEventListener('click', closeIntro);
+    window.addEventListener('keydown', (e) => { if ((e.code === 'Enter' || e.code === 'Space') && mode === 'intro') closeIntro(); else if (e.code === 'Enter' && mode === 'menu' && loaded) startShift(); });
     $('btn-next').addEventListener('click', () => { clearInterval(win._iv); nextLevel(); });
-    $('btn-retry').addEventListener('click', () => { $('end').classList.add('hidden'); if (mode === 'win') save.level = Math.max(1, save.level - 1); window.YSDK.showFullscreen(startLevel); });
+    $('btn-retry').addEventListener('click', () => { $('end').classList.add('hidden'); window.YSDK.showFullscreen(startShift); });
     $('btn-pause').addEventListener('click', pause); $('btn-resume').addEventListener('click', resume);
-    $('btn-restart').addEventListener('click', () => { $('pause').classList.add('hidden'); startLevel(); });
+    $('btn-restart').addEventListener('click', () => { $('pause').classList.add('hidden'); startShift(); });
     const sb = $('sound-btn'); if (sb && window.GameAudio) GameAudio.attachButton(sb);
     loop();
 
     window.__deliv = {
-      ready: () => loaded, start: startLevel,
+      ready: () => loaded, start: startShift, order: () => order && { ...order, idx: orderIdx, hearts, results: results.length }, closeIntro, win: () => win(), fail: (r) => failOrder(r || 'crushed'), mode: () => mode,
       state: () => ({ mode, level: save.level, x: +player.pos.x.toFixed(2), y: +player.pos.y.toFixed(2), z: +player.pos.z.toFixed(2), carrying, parcel: parcel.state, coins: save.coins, stun: +stun.toFixed(2),
         target: [+target.x.toFixed(1), +target.z.toFixed(1)], cars: cars.length, holes: holes.length, light: lights.phase }),
       teleport: (x, y, z) => { player.pos.set(x, y, z); player.vel.set(0, 0, 0); }, move: (x, y) => { input.x = x; input.y = y; }, jump: () => { input.jump = 0.15; },
