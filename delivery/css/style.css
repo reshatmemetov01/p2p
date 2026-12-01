@@ -133,3 +133,9 @@ html, body { height: 100%; overflow: hidden; background: #8fd3ff; color: #fff; u
 .wv.hot { color: #ffd94a; }
 .wheel-mark { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: #ff4f6a; box-shadow: 0 0 8px #ff4f6a; }
 .card > * { flex-shrink: 0; }
+
+#flash { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(circle, transparent 40%, rgba(255,40,60,.55)); opacity: 0; }
+#flash.on { animation: flashA .45s ease-out; }
+@keyframes flashA { 0% { opacity: 1; } 100% { opacity: 0; } }
+.coins.bump { animation: bumpA .25s ease-out; }
+@keyframes bumpA { 40% { transform: scale(1.25); } }

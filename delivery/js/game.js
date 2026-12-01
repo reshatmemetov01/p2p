@@ -42,6 +42,7 @@
       puddles: ['💧', 'Puddles', 'Super slippery! Hard to stop or turn.'], stack: ['📦', 'Parcel stacks', 'Carry several at once. Sharp turns make the stack wobble and fall!'],
       tramps: ['🟦', 'Trampolines', 'Bounce onto the rooftops and take a shortcut!'], skaters: ['🛹', 'Skaters', "They don't look where they go. Dodge!"],
       crane: ['🏗️', 'Construction site', 'A swinging crane load. Time your run!'] },
+    express: '🚀 EXPRESS', expressHint: 'Across the whole city! Big tip — grab a scooter!', stealHint: '⤴️ Jump on a scooter rider to steal it!', stolen: '😈 Scooter stolen!', angry: '😡 Hey! My scooter!',
     lvlUp: 'LEVEL UP!', ranks: ['Rookie', 'Runner', 'Pro Courier', 'Speed Demon', 'City Legend'], shop: '🛒 Shop', daily: '🎁 Daily', missions: '📋 Tasks',
     skins: 'Couriers', upgrades: 'Upgrades', select: 'Select', selected: '✔ Selected', max: 'MAX', close: 'Close', claim: 'Claim', claimed: '✔',
     skinNames: { courier: 'Courier', hooded: 'Ninja', knight: 'Knight', barbarian: 'Viking', mage: 'Wizard' },
@@ -69,6 +70,7 @@
       puddles: ['💧', 'Лужи', 'Очень скользко! Трудно остановиться и повернуть.'], stack: ['📦', 'Стопки посылок', 'Несёшь сразу несколько. На резких поворотах стопка качается и падает!'],
       tramps: ['🟦', 'Батуты', 'Прыгай на крыши и срезай путь!'], skaters: ['🛹', 'Скейтеры', 'Не смотрят, куда едут. Уворачивайся!'],
       crane: ['🏗️', 'Стройка', 'Груз крана качается. Выбирай момент!'] },
+    express: '🚀 ЭКСПРЕСС', expressHint: 'Через весь город! Большие чаевые — бери самокат!', stealHint: '⤴️ Прыгни на ездока — угонишь самокат!', stolen: '😈 Самокат угнан!', angry: '😡 Эй! Мой самокат!',
     lvlUp: 'НОВЫЙ УРОВЕНЬ!', ranks: ['Новичок', 'Бегун', 'Профи', 'Демон скорости', 'Легенда города'], shop: '🛒 Магазин', daily: '🎁 Награда', missions: '📋 Задания',
     skins: 'Курьеры', upgrades: 'Улучшения', select: 'Выбрать', selected: '✔ Выбран', max: 'МАКС', close: 'Закрыть', claim: 'Забрать', claimed: '✔',
     skinNames: { courier: 'Курьер', hooded: 'Ниндзя', knight: 'Рыцарь', barbarian: 'Викинг', mage: 'Волшебник' },
@@ -193,14 +195,15 @@
   const ORDERS = 5;
   const NEW_IN = { 2: ['pickup', 'holes', 'pizza'], 3: ['scooter', 'bananas', 'fragile'], 4: ['dogs', 'heavy', 'puddles'], 5: ['stack', 'tramps', 'jets'], 6: ['eagle', 'skaters'], 7: ['crane'] };
   const has = (lv, k) => ({ holes: 2, bananas: 3, dogs: 4, jets: 5, eagle: 6, pizza: 2, fragile: 3, heavy: 4, pickup: 2, scooter: 3, puddles: 4, stack: 5, tramps: 5, skaters: 6, crane: 7 }[k] <= lv);
-  let scooters = [], skaters = [], cranes = [], puddles = [], tramps = [], riding = null, stack = [], sway = 0, pickupObj = null;
+  let riders = [], scooters = [], skaters = [], cranes = [], puddles = [], tramps = [], riding = null, stack = [], sway = 0, pickupObj = null;
   let order = null, orderIdx = 0, hearts = 3, results = [], laters = [], cityFronts = [], recipient = null, tut = -1, tutT = 0, shiftTips = 0;
   function later(t, fn) { laters.push({ t, fn }); }
 
   // ---- Масштаб и карта ----
-  const S = 3.4, TILE = 2 * S, N = 15, WALK = 0.1 * S, LANE = 0.35 * S;
+  const S = 3.4, TILE = 2 * S, N = 23, WALK = 0.1 * S, LANE = 0.35 * S;
   let GROUND = 0.05 * S; // высота асфальта (уточняется по модели)
   const isRoad = (i) => i % 4 === 3;
+  const NR = Math.floor(N / 4);
   const tileX = (i) => (i - (N - 1) / 2) * TILE, tileZ = (j) => (j - (N - 1) / 2) * TILE;
   const HALF = (N * TILE) / 2;
   const G = 32, JUMP_V = 11, SPEED = 6.4, COURIER_H = 1.3;
@@ -285,7 +288,7 @@
     solids = []; blocks = []; holes = []; coinsArr = []; cars.forEach((c) => scene.remove(c.obj)); cars = [];
     fx.forEach((f) => scene.remove(f.m)); fx = [];
     dogs.forEach((d) => scene.remove(d.obj)); dogs = []; bananas = []; jets = [];
-    skaters.forEach((k) => scene.remove(k.ch.root)); skaters = []; scooters = []; cranes = []; puddles = []; tramps = [];
+    skaters.forEach((k) => scene.remove(k.ch.root)); skaters = []; riders.forEach((r) => scene.remove(r.ch.root)); riders = []; scooters = []; cranes = []; puddles = []; tramps = [];
     if (riding) { scene.remove(riding.g); riding = null; } stack.forEach((m) => scene.remove(m)); stack = []; pickupObj = null;
     if (eagle) { eagle.state = 'off'; eagle.g.visible = false; eagle.shadow.visible = false; eagle.timer = 14; }
   }
@@ -380,17 +383,17 @@
     ring.position.set(target.x, WALK + 0.04, target.z); marker.position.set(target.x, WALK + 4.2, target.z);
     // люки
     cityFronts = fronts;
-    const nh = has(level, 'holes') ? Math.min(1 + level, 12) : 0;
+    const nh = has(level, 'holes') ? Math.min(3 + level * 2, 24) : 0;
     for (let k = 0; k < nh; k++) {
-      const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * 3), along = Math.floor(R() * N); if (isRoad(along)) continue;
+      const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * NR), along = Math.floor(R() * N); if (isRoad(along)) continue;
       const lane = (R() < 0.5 ? -1 : 1) * LANE;
       const x = vertical ? tileX(ri) + lane : tileX(along) + (R() - 0.5) * 3, z = vertical ? tileZ(along) + (R() - 0.5) * 3 : tileZ(ri) + lane;
       if (Math.hypot(x - startPos.x, z - startPos.z) < 6 || Math.hypot(x - target.x, z - target.z) < 4) continue;
       addHole(x, z);
     }
     // монеты вдоль пути (по прямой к цели, в обход домов не считаем — просто на дорогах рядом)
-    for (let k = 0; k < 14; k++) {
-      const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * 3), along = (R() - 0.5) * (N - 1) * TILE;
+    for (let k = 0; k < 36; k++) {
+      const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * NR), along = (R() - 0.5) * (N - 1) * TILE;
       const x = vertical ? tileX(ri) + (R() - 0.5) * 2 : along, z = vertical ? along : tileZ(ri) + (R() - 0.5) * 2;
       if (holes.some((h) => Math.hypot(h.x - x, h.z - z) < 1.5)) continue;
       const o = new T.Mesh(coinGeo || (coinGeo = new T.CylinderGeometry(0.42, 0.42, 0.12, 20).rotateX(Math.PI / 2)), coinMat || (coinMat = new T.MeshLambertMaterial({ color: 0xffd23f, emissive: 0x7a5a00 })));
@@ -464,7 +467,7 @@
   function spawnChaos(level, R, fronts) {
     const pick = (n, minD) => { const out = []; for (let k = 0; k < 60 && out.length < n; k++) { const f = fronts[Math.floor(R() * fronts.length)]; if (far(f.x, f.z, minD) && out.indexOf(f) < 0) out.push(f); } return out; };
     // собаки — сидят у дверей
-    pick(has(level, 'dogs') ? Math.min(1 + Math.floor((level - 3) / 2), 4) : 0, 12).forEach((f) => {
+    pick(has(level, 'dogs') ? Math.min(2 + Math.floor((level - 3) / 2), 7) : 0, 12).forEach((f) => {
       const obj = T.SkeletonUtils.clone(dogTmpl); obj.scale.setScalar(1.5 / 690);
       obj.traverse((m) => { if (m.isMesh) { m.material = dogMat; m.castShadow = true; m.frustumCulled = false; } }); scene.add(obj);
       const mixer = new T.AnimationMixer(obj), act = {}; dogClips.forEach((c) => { act[/Walk/.test(c.name) ? 'walk' : 'idle'] = mixer.clipAction(c); }); act.idle.play();
@@ -472,19 +475,19 @@
       dogs.push({ obj, mixer, act, cur: 'idle', body, home: body.pos.clone(), side: [-f.fwd[1], f.fwd[0]], state: 'home', t: 0, cd: 0, yaw: Math.atan2(f.fwd[0], f.fwd[1]) });
     });
     // банановые кожуры — на тротуарах и дорогах
-    const nb = has(level, 'bananas') ? Math.min(3 + level, 16) : 0;
+    const nb = has(level, 'bananas') ? Math.min(6 + level * 2, 32) : 0;
     for (let k = 0; k < nb * 3 && bananas.length < nb; k++) {
-      const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * 3), along = (R() - 0.5) * (N - 2) * TILE;
-      const off = (R() < 0.5 ? -1 : 1) * (R() < 0.5 ? LANE * 0.6 : TILE / 2 + 0.9);
+      const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * NR), along = (R() - 0.5) * (N - 2) * TILE;
+      const off = (R() < 0.5 ? -1 : 1) * (R() < 0.5 ? LANE * 0.6 : 2.75);
       const x = vertical ? tileX(ri) + off : along, z = vertical ? along : tileZ(ri) + off;
       if (!far(x, z, 6) || inHole(x, z)) continue;
       const g = new T.Group(); g.add(new T.Mesh(bananaGeo, bananaMat)); const tip = new T.Mesh(new T.ConeGeometry(0.06, 0.18, 5), new T.MeshLambertMaterial({ color: 0x6a4a1a })); tip.position.set(0.3, 0.03, 0); tip.rotation.z = -Math.PI / 2; g.add(tip);
       for (let q = 0; q < 3; q++) { const fl = new T.Mesh(new T.ConeGeometry(0.07, 0.3, 4), bananaMat); fl.position.set(-0.3, 0.03, (q - 1) * 0.12); fl.rotation.set(0, (q - 1) * 0.6, Math.PI / 2 + 0.3); g.add(fl); }
-      g.position.set(x, (Math.abs(off) > LANE + 0.5 ? WALK : GROUND) + 0.05, z); g.rotation.y = R() * 6.28; g.scale.setScalar(1.3);
+      g.position.set(x, GROUND + 0.05, z); g.rotation.y = R() * 6.28; g.scale.setScalar(1.3);
       g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); scene.add(g); levelObjs.push(g); bananas.push({ g, on: true, vertical });
     }
     // сломанные гидранты — бьют струёй в сторону дороги
-    pick(has(level, 'jets') ? Math.min(Math.floor(level / 2), 7) : 0, 9).forEach((f, k) => {
+    pick(has(level, 'jets') ? Math.min(2 + Math.floor(level / 2), 10) : 0, 9).forEach((f, k) => {
       const x = f.x + f.fwd[0] * 1.9 - f.fwd[1] * 1.2, z = f.z + f.fwd[1] * 1.9 + f.fwd[0] * 1.2;
       const h = K.firehydrant.clone(); h.scale.setScalar(S * 1.5); h.position.set(x, WALK, z); h.traverse((m) => { if (m.isMesh) m.castShadow = true; }); scene.add(h); levelObjs.push(h);
       solidBox(x - 0.22, WALK, z - 0.22, x + 0.22, WALK + 0.5, z + 0.22);
@@ -559,7 +562,7 @@
   function updateEagle(dt, tt) {
     const e = eagle; if (!e) return;
     e.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * Math.sin(tt * (e.state === 'dive' ? 6 : 13)) * 0.65; });
-    if (e.state === 'off') { if (mode === 'play' && carrying && stun <= 0 && has(save.level, 'eagle')) { e.timer -= dt; if (e.timer <= 0) { e.state = 'shadow'; e.t = 2.2; e.shadow.visible = true; e.shadow.material.color.setHex(0x000000); showAlert(L.eagleWarn, 2.2); } } return; }
+    if (e.state === 'off') { if (mode === 'play' && carrying && stun <= 0 && has(save.level, 'eagle')) { e.timer -= dt; if (e.timer <= 0) { sfxScreech(); e.state = 'shadow'; e.t = 2.2; e.shadow.visible = true; e.shadow.material.color.setHex(0x000000); showAlert(L.eagleWarn, 2.2); } } return; }
     const p = player.pos;
     if (e.state === 'shadow') { e.t -= dt; e.shadow.position.set(p.x, p.y + 0.05, p.z); const k = 1.6 - e.t * 0.25; e.shadow.scale.setScalar(k);
       if (e.t <= 0) { e.state = 'lock'; e.t = 0.8; e.lock.copy(e.shadow.position); e.g.visible = true; e.from.set(p.x - 14, p.y + 16, p.z - 10); e.g.position.copy(e.from); } }
@@ -572,7 +575,7 @@
         if (carrying && Math.hypot(p.x - e.lock.x, p.z - e.lock.z) < 1.5 && mode === 'play') {
           carrying = false; parcel.state = 'eagle'; showAlert(L.eagleStole, 2.6); camShake = 0.3; if (window.GameAudio) GameAudio.sfx('fail');
           // куда уронит: случайная точка на дороге в 18–32 м
-          for (let k = 0; k < 30; k++) { const a = Math.random() * 6.28, r = 18 + Math.random() * 14; const vertical = Math.random() < 0.5, ri = 3 + 4 * Math.floor(Math.random() * 3);
+          for (let k = 0; k < 30; k++) { const a = Math.random() * 6.28, r = 18 + Math.random() * 14; const vertical = Math.random() < 0.5, ri = 3 + 4 * Math.floor(Math.random() * NR);
             let x = e.lock.x + Math.cos(a) * r, z = e.lock.z + Math.sin(a) * r; const sw = (Math.random() < 0.5 ? -1 : 1) * (TILE / 2 + 1.0); if (vertical) x = tileX(ri) + sw; else z = tileZ(ri) + sw;
             if (Math.abs(x) < HALF - 3 && Math.abs(z) < HALF - 3 && !inHole(x, z) && Math.hypot(x - e.lock.x, z - e.lock.z) > 12 && !solids.some((q) => q.kind === 'static' && q.box.containsPoint(tmpV2.set(x, WALK + 0.5, z)))) { e.drop.set(x, 0, z); break; } }
           e.state = 'carry';
@@ -598,18 +601,25 @@
   }
   function spawnExtras(level, R, fronts) {
     const pick = (n, minD) => { const out = []; for (let k = 0; k < 80 && out.length < n; k++) { const f = fronts[Math.floor(R() * fronts.length)]; if (far(f.x, f.z, minD) && out.indexOf(f) < 0) out.push(f); } return out; };
-    const roadSpot = (sidewalk) => { const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * 3), along = (R() - 0.5) * (N - 2) * TILE, off = (R() < 0.5 ? -1 : 1) * (sidewalk ? TILE / 2 + 0.9 : LANE * (0.3 + R() * 0.7)); return { x: vertical ? tileX(ri) + off : along, z: vertical ? along : tileZ(ri) + off, vertical, ri, off }; };
+    const roadSpot = (sidewalk) => { const vertical = R() < 0.5, ri = 3 + 4 * Math.floor(R() * NR), along = (R() - 0.5) * (N - 2) * TILE, off = (R() < 0.5 ? -1 : 1) * (sidewalk ? 2.75 : LANE * (0.3 + R() * 0.7)); return { x: vertical ? tileX(ri) + off : along, z: vertical ? along : tileZ(ri) + off, vertical, ri, off }; };
     if (has(level, 'puddles')) {
       const mat = new T.MeshLambertMaterial({ color: 0x5fb4ff, transparent: true, opacity: 0.6, emissive: 0x1a4f8a, depthWrite: false });
-      for (let k = 0; k < 4 + level; k++) { const sp = roadSpot(R() < 0.4); if (!far(sp.x, sp.z, 5) || inHole(sp.x, sp.z)) continue; const r = 1.1 + R() * 0.7;
-        const m = new T.Mesh(new T.CircleGeometry(r, 22), mat); m.rotation.x = -Math.PI / 2; m.scale.set(1, 0.7 + R() * 0.5, 1); m.position.set(sp.x, (Math.abs(sp.off) > LANE + 0.5 ? WALK : GROUND) + 0.02, sp.z); scene.add(m); levelObjs.push(m); puddles.push({ x: sp.x, z: sp.z, r }); }
+      for (let k = 0; k < 8 + level * 2; k++) { const sp = roadSpot(R() < 0.4); if (!far(sp.x, sp.z, 5) || inHole(sp.x, sp.z)) continue; const r = 1.1 + R() * 0.7;
+        const m = new T.Mesh(new T.CircleGeometry(r, 22), mat); m.rotation.x = -Math.PI / 2; m.scale.set(1, 0.7 + R() * 0.5, 1); m.position.set(sp.x, GROUND + 0.02, sp.z); scene.add(m); levelObjs.push(m); puddles.push({ x: sp.x, z: sp.z, r }); }
     }
     if (has(level, 'scooter')) {
-      pick(3, 4).forEach((f) => { const g = scooterMesh(); const x = f.x - f.fwd[1] * 1.3 + f.fwd[0] * 0.6, z = f.z + f.fwd[0] * 1.3 + f.fwd[1] * 0.6; g.position.set(x, WALK, z); g.rotation.y = Math.atan2(-f.fwd[1], f.fwd[0]); scene.add(g); levelObjs.push(g); scooters.push({ g, x, z, on: true }); });
+      pick(7, 4).forEach((f) => { const g = scooterMesh(); const x = f.x - f.fwd[1] * 1.3 + f.fwd[0] * 0.6, z = f.z + f.fwd[0] * 1.3 + f.fwd[1] * 0.6; g.position.set(x, WALK, z); g.rotation.y = Math.atan2(-f.fwd[1], f.fwd[0]); scene.add(g); levelObjs.push(g); scooters.push({ g, x, z, on: true }); });
+    }
+    if (has(level, 'scooter')) {
+      for (let k = 0; k < Math.min(3 + Math.floor(level / 3), 7); k++) {
+        const sp = roadSpot(true), ch = makeCourier(); ch.root.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.setHex([0xffc0a0, 0xc0c0ff, 0xffffa0][k % 3]); } });
+        const sc = scooterMesh(); ch.root.add(sc); sc.scale.setScalar(1 / ch.root.scale.x); play(ch, 'Idle', 0);
+        riders.push({ ch, sc, vertical: sp.vertical, line: sp.vertical ? sp.x : sp.z, s: sp.vertical ? sp.z : sp.x, dir: R() < 0.5 ? 1 : -1, v: 6 + R() * 1.5, st: 'ride', t: 0, pos: new T.Vector3() });
+      }
     }
     if (has(level, 'tramps')) {
       const padM = new T.MeshLambertMaterial({ color: 0x2f8cff, emissive: 0x0a2a66 }), rimM = new T.MeshLambertMaterial({ color: 0xffffff });
-      pick(5, 6).forEach((f) => { const x = f.x - f.fwd[1] * 1.8, z = f.z + f.fwd[0] * 1.8; const g = new T.Group();
+      pick(10, 6).forEach((f) => { const x = f.x - f.fwd[1] * 1.8, z = f.z + f.fwd[0] * 1.8; const g = new T.Group();
         const rim = new T.Mesh(new T.CylinderGeometry(0.75, 0.8, 0.25, 20), rimM); rim.position.y = 0.12; g.add(rim); const pad = new T.Mesh(new T.CylinderGeometry(0.62, 0.62, 0.06, 20), padM); pad.position.y = 0.26; g.add(pad);
         g.position.set(x, WALK, z); g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); scene.add(g); levelObjs.push(g); tramps.push({ g, pad, x, z, top: f.top, fwd: f.fwd, t: 0 });
         // монеты на крыше — награда за короткий путь
@@ -618,7 +628,7 @@
     }
     if (has(level, 'skaters')) {
       const boardM = new T.MeshLambertMaterial({ color: 0x46d39a }), wM = new T.MeshLambertMaterial({ color: 0x222222 });
-      for (let k = 0; k < Math.min(2 + Math.floor((level - 6) / 2), 5); k++) {
+      for (let k = 0; k < Math.min(4 + Math.floor((level - 6) / 2), 8); k++) {
         const sp = roadSpot(true), ch = makeCourier(); ch.root.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.setHex([0xb0ffb0, 0xffb0e0, 0xb0e0ff][k % 3]); } });
         const board = new T.Group(); const bd = new T.Mesh(new T.BoxGeometry(0.3, 0.05, 0.9), boardM); bd.position.y = 0.09; board.add(bd); [0.32, -0.32].forEach((zz) => { const w = new T.Mesh(new T.BoxGeometry(0.28, 0.06, 0.08), wM); w.position.set(0, 0.04, zz); board.add(w); });
         ch.root.add(board); board.scale.setScalar(1 / ch.root.scale.x); play(ch, 'Idle', 0);
@@ -627,7 +637,7 @@
     }
     if (has(level, 'crane')) {
       const yel = new T.MeshLambertMaterial({ color: 0xffc531 }), steel = new T.MeshLambertMaterial({ color: 0x5a5f6a }), crate = new T.MeshLambertMaterial({ color: 0xc98d4f });
-      for (let k = 0; k < Math.min(1 + Math.floor((level - 7) / 2), 3); k++) {
+      for (let k = 0; k < Math.min(2 + Math.floor((level - 7) / 2), 5); k++) {
         let sp = null; for (let q = 0; q < 20; q++) { const t = roadSpot(true); if (far(t.x, t.z, 10) && Math.abs(t.vertical ? t.z : t.x) < HALF - 8) { sp = t; break; } } if (!sp) continue; const y0 = WALK, H = 9.5;
         const along = sp.vertical ? new T.Vector3(0, 0, 1) : new T.Vector3(1, 0, 0), side = sp.vertical ? new T.Vector3(Math.sign(sp.off), 0, 0) : new T.Vector3(0, 0, Math.sign(sp.off));
         const base = new T.Vector3(sp.x, y0, sp.z).addScaledVector(side, 1.6);
@@ -646,11 +656,31 @@
     // скейтеры
     for (const k of skaters) {
       k.s += k.dir * k.v * dt; if (Math.abs(k.s) > HALF - 6) { k.s = Math.sign(k.s) * (HALF - 6); k.dir *= -1; }
-      const r = k.ch.root; if (k.vertical) { r.position.set(k.line, WALK, k.s); r.rotation.y = k.dir > 0 ? 0 : Math.PI; } else { r.position.set(k.s, WALK, k.line); r.rotation.y = k.dir > 0 ? Math.PI / 2 : -Math.PI / 2; }
+      const r = k.ch.root; if (k.vertical) { r.position.set(k.line, GROUND, k.s); r.rotation.y = k.dir > 0 ? 0 : Math.PI; } else { r.position.set(k.s, GROUND, k.line); r.rotation.y = k.dir > 0 ? Math.PI / 2 : -Math.PI / 2; }
       r.position.y += Math.abs(Math.sin(tt * 3 + k.line)) * 0.05; k.ch.mixer.update(dt);
       if (mode === 'play' && stun <= 0 && Math.hypot(r.position.x - player.pos.x, r.position.z - player.pos.z) < 0.75 && player.pos.y < WALK + 1) {
         const d = new T.Vector3(player.pos.x - r.position.x, 0, player.pos.z - r.position.z).normalize(); hitPlayer(d, 8);
       }
+    }
+    // ездоки на самокатах: можно угнать прыжком
+    for (const r of riders) {
+      const root = r.ch.root; r.ch.mixer.update(dt);
+      if (r.st === 'ride') {
+        r.s += r.dir * r.v * dt; if (Math.abs(r.s) > HALF - 6) { r.s = Math.sign(r.s) * (HALF - 6); r.dir *= -1; }
+        if (r.vertical) { root.position.set(r.line, GROUND, r.s); root.rotation.y = r.dir > 0 ? 0 : Math.PI; } else { root.position.set(r.s, GROUND, r.line); root.rotation.y = r.dir > 0 ? Math.PI / 2 : -Math.PI / 2; }
+        const d = Math.hypot(root.position.x - player.pos.x, root.position.z - player.pos.z);
+        if (mode === 'play' && !riding && d < 5 && !save.stealTip) { save.stealTip = 1; persist(); showTip(L.stealHint, 4); }
+        if (mode === 'play' && !riding && stun <= 0 && d < 1.4 && !player.grounded && player.pos.y > WALK + 0.3) {
+          r.st = 'angry'; r.t = 7; root.remove(r.sc); riding = { g: r.sc }; player.ch.root.add(r.sc); r.sc.position.set(0, 0, 0); r.sc.rotation.set(0, 0, 0); r.sc.scale.setScalar(1 / player.ch.root.scale.x);
+          r.ch.cur = null; play(r.ch, 'Hit_A', 0.05); banner(L.stolen); camShake = 0.3; track('scooter'); if (window.GameAudio) GameAudio.sfx('power'); sfxHonk(true);
+          later(0.9, () => { if (r.st === 'angry') showAlert(L.angry, 2); });
+        }
+      } else if (r.st === 'angry') {
+        r.t -= dt; const dx = player.pos.x - root.position.x, dz = player.pos.z - root.position.z, d = Math.hypot(dx, dz);
+        if (r.t < 5.4) { root.position.x += dx / (d || 1) * 6.2 * dt; root.position.z += dz / (d || 1) * 6.2 * dt; root.rotation.y = Math.atan2(dx, dz); play(r.ch, 'Running_A', 0.1); }
+        if (d < 0.9 && mode === 'play' && stun <= 0 && r.t < 5.4) { hitPlayer(new T.Vector3(dx, 0, dz).normalize(), 7); r.t = 0; }
+        if (r.t <= 0) { r.st = 'gone'; r.t = 12; root.visible = false; }
+      } else if (r.st === 'gone') { r.t -= dt; if (r.t <= 0) { r.st = 'ride'; root.visible = true; root.add(r.sc = scooterMesh()); r.sc.scale.setScalar(1 / root.scale.x); r.ch.cur = null; play(r.ch, 'Idle', 0); } }
     }
     // кран
     for (const c of cranes) {
@@ -682,6 +712,24 @@
     fx.push({ m: sc.g, v: new T.Vector3(dir.x * 5, 6, dir.z * 5), life: 1.4, spin: 9 });
     banner(L.crash); camShake = 0.6;
     stun = 0; hitPlayer(new T.Vector3(-dir.x, 0, -dir.z), 9);
+  }
+  function sfxHonk(happy) {
+    if (!window.GameAudio || !GameAudio.ctx || !GameAudio.on) return; const t = GameAudio.ctx.currentTime;
+    if (happy) { GameAudio.tone(660, t, 0.08, 'square', 0.25); GameAudio.tone(880, t + 0.08, 0.12, 'square', 0.25); return; }
+    GameAudio.tone(392, t, 0.28, 'square', 0.22); GameAudio.tone(494, t, 0.28, 'square', 0.18);
+  }
+  function sfxScreech() { if (!window.GameAudio || !GameAudio.ctx || !GameAudio.on) return; const t = GameAudio.ctx.currentTime; GameAudio.slide(2200, 900, t, 0.5, 'sawtooth', 0.18); GameAudio.slide(1800, 700, t + 0.05, 0.45, 'square', 0.1); }
+  function sfxThud() { if (!window.GameAudio || !GameAudio.ctx || !GameAudio.on) return; const t = GameAudio.ctx.currentTime; GameAudio.slide(180, 45, t, 0.25, 'sine', 0.6); GameAudio._noise && GameAudio.musicGain && GameAudio._noise(t, 0.15, 0.6, 'lowpass', 600); }
+  let engT = 0, honkCd = 0;
+  function updateSounds(dt) {
+    if (!window.GameAudio || !GameAudio.ctx || !GameAudio.on || mode !== 'play') return;
+    const t = GameAudio.ctx.currentTime;
+    if (riding) { engT -= dt; if (engT <= 0) { const hs = Math.hypot(player.vel.x, player.vel.z); engT = 0.09; GameAudio.tone(70 + hs * 9, t, 0.1, 'sawtooth', 0.05); } }
+    honkCd -= dt;
+    if (honkCd <= 0 && player.pos.y < WALK + 0.2) for (const c of cars) {
+      if (c.v < 4) continue; const p = c.obj.position, ahead = c.ax === 'x' ? (player.pos.x - p.x) * c.dir : (player.pos.z - p.z) * c.dir, lat = c.ax === 'x' ? Math.abs(player.pos.z - p.z) : Math.abs(player.pos.x - p.x);
+      if (ahead > 1 && ahead < 7 && lat < 1.4) { sfxHonk(); honkCd = 2.5; break; }
+    }
   }
   const inPuddle = (x, z) => puddles.some((q) => Math.hypot(q.x - x, q.z - z) < q.r);
 
@@ -803,7 +851,8 @@
   function newOrder(first) {
     orderIdx++;
     const type = pickType(first);
-    const p = player.pos, want = Math.min(10 + save.level * 3 + orderIdx * 2.5, 46) + (save.level === 1 && orderIdx === 1 ? -4 : 0);
+    const express = save.level >= 3 && orderIdx === ORDERS && Math.random() < 0.7;
+    const p = player.pos, want = express ? 70 + Math.random() * 25 : Math.min(14 + save.level * 4 + orderIdx * 3, 60) + (save.level === 1 && orderIdx === 1 ? -8 : 0);
     let best = null, bd = 1e9;
     for (const f of cityFronts) { const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 9) continue; const sc = Math.abs(d - want) + Math.random() * 6; if (sc < bd) { bd = sc; best = f; } }
     let pickF = null, path0 = 0;
@@ -815,7 +864,8 @@
     const path = path0 + (pickF ? Math.abs(target.x - pickF.x) + Math.abs(target.z - pickF.z) : Math.abs(target.x - p.x) + Math.abs(target.z - p.z));
     let limit = path / 3.6 + 9 + (save.up.time || 0) * 2; if (type === 'pizza') limit *= 0.8; if (type === 'heavy') limit *= 1.35;
     const count = has(save.level, 'stack') && type !== 'heavy' ? Math.min(2 + Math.floor(Math.random() * (save.level >= 8 ? 3 : 2)), 4) : 1;
-    order = { type, limit: Math.round(limit + (count - 1) * 3), t: 0, drops: 0, late: false, count, lost: 0, phase: pickF ? 'pickup' : 'deliver', pickF };
+    if (express) limit *= 0.9;
+    order = { express, type, limit: Math.round(limit + (count - 1) * 3), t: 0, drops: 0, late: false, count, lost: 0, phase: pickF ? 'pickup' : 'deliver', pickF };
     parcelLook(type); stack.forEach((m) => scene.remove(m)); stack = []; sway = 0;
     if (pickF) {
       parcel.state = 'none'; carrying = false; parcel.mesh.visible = false;
@@ -828,7 +878,8 @@
     placeRecipient(best); if (pickF) recipient.ch.root.visible = false;
     $('o-ico').textContent = L.hz[type] ? L.hz[type][0] : '📦'; $('o-name').textContent = L.tn[type]; $('ord').textContent = orderIdx + '/' + ORDERS;
     $('order').classList.remove('done', 'late');
-    $('o-name').textContent = L.tn[type] + (order.count > 1 ? ' ×' + order.count : '');
+    $('o-name').textContent = (express ? L.express + ' · ' : '') + L.tn[type] + (order.count > 1 ? ' ×' + order.count : '');
+    if (express) later(first ? 0.2 : 2.4, () => banner(L.express, L.expressHint));
     if (!first) { banner(L.newOrder, (pickF ? L.pickupGo : L.tn[type] + ' — ' + L.th[type])); if (window.GameAudio) GameAudio.sfx('power'); }
     else if (pickF) showAlert(L.pickupGo, 3);
     else if (type !== 'normal') showAlert(L.th[type], 3);
@@ -864,6 +915,7 @@
     const b = $('banner'); b.innerHTML = text + (sub ? '<small>' + sub + '</small>' : ''); b.classList.remove('hidden');
     b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; clearTimeout(banner._t); banner._t = setTimeout(() => b.classList.add('hidden'), 2200);
   }
+  function flash() { const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
   function onDrop() {
     if (!order || order.type !== 'fragile') return false;
     order.drops++; if (order.drops >= 2) { later(0.5, () => { if (parcel.state === 'free') { parcel.state = 'lost'; parcel.mesh.visible = false; splash(parcel.mesh.position, 0x9fd0ff); failOrder('broken'); } }); return true; }
@@ -874,7 +926,7 @@
     if (riding) { const sc = riding; riding = null; player.ch.root.remove(sc.g); sc.g.scale.setScalar(1); sc.g.position.copy(player.pos); scene.add(sc.g); levelObjs.push(sc.g); fx.push({ m: sc.g, v: new T.Vector3(dir.x * 5, 6, dir.z * 5), life: 1.4, spin: 9 }); banner(L.crash); }
     const gripSave = carrying && Math.random() < (save.up.grip || 0) * 0.12;
     if (carrying && stack.length && !gripSave) { dropTopOfStack(); while (stack.length && Math.random() < 0.35) dropTopOfStack(); }
-    stun = 1.0; camShake = 0.45; const pw = power || 9;
+    stun = 1.0; camShake = 0.45; const pw = power || 9; flash();
     player.vel.set(dir.x * pw, 8, dir.z * pw);
     play(player.ch, 'Hit_A', 0.05);
     if (gripSave) showAlert(L.grip, 1.5);
@@ -894,7 +946,7 @@
     if (ring) { ring.material.opacity = 0.55 + Math.sin(t * 5) * 0.3; marker.position.y = WALK + 4.2 + Math.sin(t * 3) * 0.35; marker.rotation.y += dt * 2; }
     if (mode === 'play' || mode === 'win') updatePlayer(dt);
     if (parcel.state === 'free' || parcel.state === 'carried' || parcel.state === 'eagle') updateParcel(dt);
-    if (mode === 'play' || mode === 'dead') { updateDogs(dt); updateEagle(dt, t); slipCheck(); } updateJets(dt, t); updateExtras(dt, t);
+    if (mode === 'play' || mode === 'dead') { updateDogs(dt); updateEagle(dt, t); slipCheck(); } updateJets(dt, t); updateExtras(dt, t); updateSounds(dt);
     if (mode === 'play') { levelTime += dt; checkCars();
       if (order) { order.t += dt; if (!order.late && order.t > order.limit) { order.late = true; $('order').classList.add('late'); showAlert(order.type === 'pizza' ? L.cold : L.late, 2.5); if (window.GameAudio) GameAudio.sfx('fail'); } }
       if (tut === 0 && Math.hypot(player.pos.x - startPos.x, player.pos.z - startPos.z) > 3) { tut = 1; showTip(L.tutGo, 0); }
@@ -953,10 +1005,13 @@
     else play(ch, 'Idle', 0.2);
     ch.mixer.update(dt);
     if (carrying) carryPose(ch);
+    // пыль из-под ног / самоката, кувырок при ударе
+    dustT -= dt; if (p.grounded && hs > 3.5 && dustT <= 0) { dustT = riding ? 0.05 : 0.11; puff(p.pos.x - Math.sin(p.yaw) * 0.3, p.pos.y + 0.1, p.pos.z - Math.cos(p.yaw) * 0.3, inPuddle(p.pos.x, p.pos.z) ? 0x9fd8ff : 0xd9d2c4, riding ? 1.3 : 0.9); }
+    if (stun > 0.2 && !p.grounded) { p.flip = (p.flip || 0) + dt * 13; ch.root.rotation.x = p.flip; } else if (p.flip) { p.flip = 0; ch.root.rotation.x = 0; if (p.grounded && stun > 0) { puff(p.pos.x, p.pos.y + 0.1, p.pos.z, 0xd9d2c4, 2); sfxThud(); } }
     if (p.pos.y < GROUND - 3 && mode === 'play') die();
     const mr = 1.05 + (save.up.magnet || 0) * 0.9;
     for (const c of coinsArr) if (!c.taken && c.o.position.distanceToSquared(tmpV.set(p.pos.x, p.pos.y + 0.8, p.pos.z)) < mr * mr) {
-      c.taken = true; c.o.visible = false; runCoins++; save.coins++; track('coins'); $('coins').textContent = save.coins; if (window.GameAudio) GameAudio.sfx('coin');
+      c.taken = true; c.o.visible = false; runCoins++; save.coins++; track('coins'); const cc = $('coins').parentElement; cc.classList.remove('bump'); void cc.offsetWidth; cc.classList.add('bump'); $('coins').textContent = save.coins; if (window.GameAudio) GameAudio.sfx('coin');
     }
     if (mode === 'play' && order && order.phase === 'pickup' && Math.hypot(p.pos.x - order.pickF.x, p.pos.z - order.pickF.z) < 1.5 && p.pos.y < WALK + 1) pickUpOrder();
     if (mode === 'play' && carrying && order && order.phase === 'deliver' && Math.hypot(p.pos.x - target.x, p.pos.z - target.z) < 1.4 && p.pos.y < WALK + 1) win();
@@ -1027,12 +1082,12 @@
   function win() {
     const o = order; order = null; carrying = false; parcel.state = 'placed';
     const stars = Math.max(1, (o.late ? 1 : (o.drops === 0 && o.t < o.limit * 0.6 ? 3 : 2)) - o.lost);
-    const tip = Math.round(([0, 4, 12, 25][stars] + save.level * 2 + ({ pizza: 6, fragile: 8, heavy: 7 }[o.type] || 0)) * (o.count - o.lost) / Math.max(1, o.count) * (o.count > 1 ? 1.6 : 1));
+    const tip = Math.round(([0, 4, 12, 25][stars] + save.level * 2 + ({ pizza: 6, fragile: 8, heavy: 7 }[o.type] || 0)) * (o.count - o.lost) / Math.max(1, o.count) * (o.count > 1 ? 1.6 : 1) * (o.express ? 2.5 : 1));
     stack.forEach((m) => scene.remove(m)); stack = [];
     results.push({ type: o.type, stars, tip }); shiftTips += tip; track('deliver'); if (stars === 3) track('stars3'); if (o.type === 'pizza') track('pizza'); addXP(10 + stars * 6); save.coins += tip; save.stars = (save.stars || 0) + stars; persist();
     $('coins').textContent = save.coins; $('order').classList.add('done');
     recipient.holding = true; recipient.ch.cur = null; play(recipient.ch, 'Cheer', 0.1);
-    confetti(target, 60); if (window.GameAudio) GameAudio.sfx('win');
+    confetti(target, 60); if (window.GameAudio) GameAudio.sfx('win'); sfxHonk(true); for (let q = 0; q < 6; q++) puff(target.x + (Math.random() - 0.5), WALK + 1.6 + q * 0.2, target.z + (Math.random() - 0.5), 0xff6b8a, 0.7);
     banner('★'.repeat(stars) + '<span style="opacity:.3">' + '★'.repeat(3 - stars) + '</span>', '+' + tip + ' ◆');
     if (tut >= 0) { tut = 3; showTip(L.tutNice, 4); }
     later(1.8, () => { if (mode !== 'play') return; if (orderIdx >= ORDERS) endShift(true); else newOrder(false); });
@@ -1062,7 +1117,7 @@
     if (!ok) $('wheel').classList.add('hidden');
     $('end').classList.remove('hidden'); renderXP();
   }
-  function toMenu() { mode = 'menu'; laters = []; $('start').classList.remove('hidden'); $('menu-shift').textContent = L.shift + ' ' + save.level; renderXP(); renderMenuDots(); }
+  function toMenu() { window.YSDK.event('level_paused', save.level); mode = 'menu'; laters = []; $('start').classList.remove('hidden'); $('menu-shift').textContent = L.shift + ' ' + save.level; renderXP(); renderMenuDots(); }
   function nextLevel() { $('end').classList.add('hidden'); window.YSDK.showFullscreen(startShift); }
   function showLost() {}
 
@@ -1076,8 +1131,11 @@
     for (let i = 0; i < n; i++) { const m = new T.Mesh(new T.PlaneGeometry(0.18, 0.11), new T.MeshBasicMaterial({ color: cols[i % 5], side: T.DoubleSide })); m.position.copy(pos); m.position.y += 1; scene.add(m);
       const a = Math.random() * 6.28, sp = 1 + Math.random() * 3.5; fx.push({ m, v: new T.Vector3(Math.cos(a) * sp, 5 + Math.random() * 5, Math.sin(a) * sp), life: 1.7, spin: Math.random() * 10 }); }
   }
+  let dustT = 0; const puffGeo = new T.SphereGeometry(0.18, 7, 6);
+  function puff(x, y, z, col, s) { const m = new T.Mesh(puffGeo, new T.MeshBasicMaterial({ color: col || 0xd9d2c4, transparent: true, opacity: 0.7, depthWrite: false })); m.position.set(x, y, z); m.scale.setScalar(s || 1); scene.add(m); fx.push({ m, v: new T.Vector3((Math.random() - 0.5) * 0.6, 0.6, (Math.random() - 0.5) * 0.6), life: 0.55, puff: true, s0: s || 1 }); }
   function updateFx(dt) {
-    for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.life -= dt; f.v.y -= (f.spin ? 9 : 18) * dt; f.m.position.addScaledVector(f.v, dt); if (f.spin) { f.m.rotation.x += f.spin * dt; f.m.rotation.y += f.spin * dt * 0.7; } if (f.life <= 0) { scene.remove(f.m); fx.splice(i, 1); } }
+    for (let i = fx.length - 1; i >= 0; i--) { const f = fx[i]; f.life -= dt;
+      if (f.puff) { f.m.position.addScaledVector(f.v, dt); const k = f.s0 * (1 + (0.55 - f.life) * 3); f.m.scale.setScalar(k); f.m.material.opacity = Math.max(0, f.life / 0.55 * 0.7); if (f.life <= 0) { scene.remove(f.m); f.m.material.dispose(); fx.splice(i, 1); } continue; } f.v.y -= (f.spin ? 9 : 18) * dt; f.m.position.addScaledVector(f.v, dt); if (f.spin) { f.m.rotation.x += f.spin * dt; f.m.rotation.y += f.spin * dt * 0.7; } if (f.life <= 0) { scene.remove(f.m); fx.splice(i, 1); } }
   }
 
   // ---- Камера и прозрачность домов ----
@@ -1099,6 +1157,7 @@
     camDist += (dist - camDist) * Math.min(1, dt * (dist < camDist ? 14 : 3));
     camT.set(p.x - fx * camDist, p.y + 1.5 + (hgt - 1.5) * camDist / want, p.z - fz * camDist);
     camera.position.lerp(camT, 1 - Math.exp(-9 * dt));
+    { const base = window.innerWidth / window.innerHeight < 1.3 ? 72 : 58, wantF = base + (riding ? 10 : 0); if (Math.abs(camera.fov - wantF) > 0.05) { camera.fov += (wantF - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); } }
     lookT.set(p.x + fx * 2.6, p.y + 1.15, p.z + fz * 2.6); camera.lookAt(lookT);
     if (camShake > 0) { camShake -= dt; camera.position.x += (Math.random() - 0.5) * camShake * 0.5; camera.position.y += (Math.random() - 0.5) * camShake * 0.5; }
     sun.position.set(p.x - 10, 25, p.z - 6); sun.target.position.set(p.x, 0, p.z + 4);
@@ -1171,6 +1230,7 @@
       player.ch.root.position.copy(player.pos); player.ch.root.rotation.y = player.yaw; play(player.ch, 'Idle');
       camera.position.set(player.pos.x, 12, player.pos.z - 10); $('lvl').textContent = save.level; $('coins').textContent = save.coins;
       applySkin(); ensureMissions(); renderXP(); renderMenuDots(); $('menu-row').classList.remove('hidden');
+      try { window.YSDK.gameReady(); } catch (e) {}
       mode = 'menu'; const bp = $('btn-play'); bp.disabled = false; bp.textContent = L.playBtn; $('menu-shift').textContent = L.shift + ' ' + save.level; $('menu-stars').textContent = save.stars ? L.bestStars(save.stars) : ''; $('load-bar').classList.add('hidden');
     };
     const fail = (e) => { console.error(e); $('btn-play').textContent = 'Error'; };
@@ -1196,7 +1256,7 @@
     loop();
 
     window.__deliv = {
-      ready: () => loaded, start: startShift, save: () => save, addCoins: (n) => { save.coins += n; persist(); renderXP(); }, xp: (n) => addXP(n), extras: () => ({ scooters: scooters.length, skaters: skaters.length, cranes: cranes.length, puddles: puddles.length, tramps: tramps.length, riding: !!riding, stack: stack.length, phase: order && order.phase }),
+      ready: () => loaded, start: startShift, riders: () => riders.map((r) => [r.ch.root.position.x, r.ch.root.position.z, r.st]), toRider: () => { const r = riders.find((q) => q.st === 'ride'); if (r) { const p = r.ch.root.position; player.pos.set(p.x, GROUND + 1.2, p.z); player.vel.set(0, 1, 0); player.grounded = false; } }, save: () => save, addCoins: (n) => { save.coins += n; persist(); renderXP(); }, xp: (n) => addXP(n), extras: () => ({ scooters: scooters.length, skaters: skaters.length, cranes: cranes.length, puddles: puddles.length, tramps: tramps.length, riding: !!riding, stack: stack.length, phase: order && order.phase }),
       toPickup: () => { if (order && order.pickF) { player.pos.set(order.pickF.x + order.pickF.fwd[0] * 2.5, WALK + 0.2, order.pickF.z + order.pickF.fwd[1] * 2.5); return order.pickF.fwd; } },
       toScooter: () => { const sc = scooters.find((q) => q.on); if (sc) player.pos.set(sc.x, WALK + 0.2, sc.z); }, toTramp: () => { const t = tramps[0]; if (t) { player.pos.set(t.x + t.fwd[0] * 0.01, WALK + 0.6, t.z); player.vel.set(0, -1, 0); } return t && t.top; },
       toCrane: () => { const c = cranes[0]; if (c) { c.load.getWorldPosition(tmpV); player.pos.set(c.piv.position.x - c.along.x * 4, WALK, c.piv.position.z - c.along.z * 4); camYaw = Math.atan2(c.along.x, c.along.z); return true; } },
@@ -1226,5 +1286,5 @@
       toTarget: () => { player.pos.set(target.x + targetFwd[0] * 3, WALK + 0.2, target.z + targetFwd[1] * 3); return targetFwd; }, carry: CARRY, setLevel: (n) => { save.level = n; },
     };
   }
-  window.addEventListener('load', async () => { try { await window.YSDK.init(); } catch (e) {} try { init(); } catch (e) { console.error('init fail', e); } try { window.YSDK.gameReady(); } catch (e) {} });
+  window.addEventListener('load', async () => { try { await window.YSDK.init(); } catch (e) {} try { init(); } catch (e) { console.error('init fail', e); } });
 })();

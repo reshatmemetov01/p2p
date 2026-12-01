@@ -60,11 +60,20 @@
     // Сообщить площадке, что игра загрузилась
     gameReady() {
       try { this.b && this.b.platform.sendMessage('game_ready'); } catch (e) {}
+      try { const cg = window.CrazyGames && window.CrazyGames.SDK; if (cg && cg.game && cg.game.loadingStop) cg.game.loadingStop(); } catch (e) {}
     },
 
     // Сообщить площадке о ходе игры: level_started / level_completed / level_failed / level_paused / level_resumed
     event(name, level) {
       try { if (this.b) { if (level != null) this.b.platform.sendMessage(name, { world: 'main', level: String(level) }); else this.b.platform.sendMessage(name); } } catch (e) {}
+      // CrazyGames SDK v3 (если игра запущена на CrazyGames): начало/остановка геймплея
+      try {
+        const cg = window.CrazyGames && window.CrazyGames.SDK;
+        if (cg && cg.game) {
+          if (name === 'level_started' || name === 'level_resumed') { if (!this._cgPlay) { cg.game.gameplayStart(); this._cgPlay = true; } }
+          else { if (this._cgPlay) { cg.game.gameplayStop(); this._cgPlay = false; } if (name === 'level_completed' && cg.game.happytime) cg.game.happytime(); }
+        }
+      } catch (e) {}
     },
 
     // Полноэкранная (межстраничная) реклама
